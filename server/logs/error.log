@@ -1,0 +1,12 @@
+2026-06-12 12:45:23 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 12:45:23 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 14:33:27 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 14:33:27 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 14:33:35 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 14:33:35 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 14:33:46 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 15:04:30 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 15:04:30 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 15:04:38 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 15:04:38 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-12 15:04:49 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSphere Guardian — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shield-icon">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h1>SafeSphere Guardian</h1>
+      </div>
+      <p class="subtitle">Extension Settings</p>
+    </header>
+
+    <section class="card">
+      <h2>🔗 API Connection</h2>
+      <div class="field">
+        <label for="apiUrl">Server URL</label>
+        <input type="url" id="apiUrl" placeholder="http://localhost:5000/api" value="http://localhost:5000/api">
+      </div>
+      <div class="field">
+        <label for="authToken">Auth Token</label>
+        <input type="password" id="authToken" placeholder="Paste your auth token from the dashboard">
+        <small>Get your token from SafeSphere Dashboard → Settings → Extension Token</small>
+      </div>
+      <button id="testConnection" class="btn btn-secondary">Test Connection</button>
+      <div id="connectionStatus" class="status"></div>
+    </section>
+
+    <section class="card">
+      <h2>🛡️ Scanning Preferences</h2>
+      <div class="toggle-group">
+        <label class="toggle">
+          <input type="checkbox" id="autoScan" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Auto-Scan Messages</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="showHighlights" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Show Threat Highlights</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="showNotifications" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Desktop Notifications</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="soundAlerts" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Sound Alerts for Critical Threats</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📱 Monitored Platforms</h2>
+      <div class="platform-grid">
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="whatsapp"><span>WhatsApp</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="instagram"><span>Instagram</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="facebook"><span>Facebook</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="discord"><span>Discord</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="telegram"><span>Telegram</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="gmail"><span>Gmail</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="twitter"><span>Twitter/X</span></label>
+        <label class="platform-toggle"><input type="checkbox" checked data-platform="gchat"><span>Google Chat</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>⚡ Sensitivity</h2>
+      <div class="field">
+        <label for="sensitivity">Detection Sensitivity</label>
+        <input type="range" id="sensitivity" min="1" max="5" value="3">
+        <div class="range-labels">
+          <span>Low</span><span>Medium</span><span>High</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🗑️ Data Management</h2>
+      <button id="clearLogs" class="btn btn-danger">Clear Threat Logs</button>
+      <button id="exportLogs" class="btn btn-secondary">Export Logs</button>
+    </section>
+
+    <div class="actions">
+      <button id="saveSettings" class="btn btn-primary">💾 Save Settings</button>
+      <button id="resetSettings" class="btn btn-secondary">↻ Reset Defaults</button>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

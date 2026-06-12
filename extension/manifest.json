@@ -1,0 +1,141 @@
+{
+  "manifest_version": 3,
+  "name": "SafeSphere Guardian",
+  "version": "1.0.0",
+  "description": "AI-powered child cyber safety browser extension that monitors messaging platforms for potential threats, cyberbullying, and harmful content.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://*.whatsapp.com/*",
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.discord.com/*",
+    "*://*.telegram.org/*",
+    "*://mail.google.com/*",
+    "*://*.twitter.com/*",
+    "*://*.x.com/*",
+    "*://chat.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.whatsapp.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/whatsapp.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.instagram.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/instagram.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/facebook.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.discord.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/discord.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.telegram.org/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/telegram.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://mail.google.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/gmail.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://*.twitter.com/*", "*://*.x.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/twitter.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["*://chat.google.com/*"],
+      "js": [
+        "utils/storage.js",
+        "content/platforms/gchat.js",
+        "content/highlighter.js",
+        "content/detector.js"
+      ],
+      "css": [],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "SafeSphere Guardian",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard/dashboard.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

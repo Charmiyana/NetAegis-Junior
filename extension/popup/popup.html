@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380, initial-scale=1.0">
+  <title>SafeSphere Guardian</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="popup-header">
+    <div class="header-brand">
+      <div class="shield-icon">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <path d="M50 5 C50 5 88 12 88 20 L88 50 C88 75 50 95 50 95 C50 95 12 75 12 50 L12 20 C12 12 50 5 50 5Z" fill="url(#shieldGrad)" stroke="#00eeff" stroke-width="3"/>
+          <defs>
+            <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="100%">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#004466"/>
+            </linearGradient>
+          </defs>
+          <polyline points="32,50 45,65 72,35" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>SafeSphere</h1>
+        <span class="header-subtitle">Guardian</span>
+      </div>
+    </div>
+    <div class="status-badge" id="statusBadge">
+      <span class="status-dot active" id="statusDot"></span>
+      <span class="status-text" id="statusText">Active</span>
+    </div>
+  </header>
+
+  <!-- Main Content - shown when authenticated -->
+  <main id="mainContent">
+    <!-- Quick Stats -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statScanned">0</div>
+        <div class="stat-label">Scanned</div>
+      </div>
+      <div class="stat-card threat">
+        <div class="stat-value" id="statThreats">0</div>
+        <div class="stat-label">Threats</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statUptime">0d</div>
+        <div class="stat-label">Protected</div>
+      </div>
+    </section>
+
+    <!-- Protection Toggle -->
+    <section class="toggle-section">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Real-time Monitoring</span>
+          <span class="toggle-desc">Scan messages across platforms</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="monitoringToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Recent Threats -->
+    <section class="threats-section">
+      <div class="section-header">
+        <h2>Recent Threats</h2>
+        <span class="threat-count" id="threatCountBadge">0</span>
+      </div>
+      <div class="threats-list" id="threatsList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✅</div>
+          <p>No threats detected. All clear!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="actions-section">
+      <button class="action-btn primary" id="btnDashboard">
+        <span class="btn-icon">📊</span>
+        Full Dashboard
+      </button>
+      <button class="action-btn secondary" id="btnSettings">
+        <span class="btn-icon">⚙️</span>
+        Settings
+      </button>
+    </section>
+  </main>
+
+  <!-- Login Section - shown when not authenticated -->
+  <section class="login-section" id="loginSection" style="display: none;">
+    <div class="login-card">
+      <h2>Connect to SafeSphere</h2>
+      <p class="login-desc">Sign in to enable cloud-powered threat detection</p>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="parent@example.com" required>
+        </div>
+        <div class="input-group">
+          <label for="loginToken">API Token</label>
+          <input type="text" id="loginToken" placeholder="Enter your API token" required>
+        </div>
+        <button type="submit" class="action-btn primary full-width">
+          <span class="btn-icon">🔗</span>
+          Connect
+        </button>
+      </form>
+      <p class="login-skip">
+        <a href="#" id="btnSkipLogin">Continue without account →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="popup-footer">
+    <span class="footer-text">SafeSphere Guardian v1.0.0</span>
+    <a href="#" id="btnLogout" class="footer-link" style="display: none;">Logout</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

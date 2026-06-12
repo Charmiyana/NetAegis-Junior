@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSphere Guardian — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shield-icon">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h1>SafeSphere Guardian</h1>
+      </div>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" title="Refresh">↻</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <div class="stats-grid">
+      <div class="stat-card cyan">
+        <div class="stat-value" id="totalScanned">0</div>
+        <div class="stat-label">Messages Scanned</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-value" id="threatsFound">0</div>
+        <div class="stat-label">Threats Found</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value" id="safeMessages">0</div>
+        <div class="stat-label">Safe Messages</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-value" id="platformCount">8</div>
+        <div class="stat-label">Platforms</div>
+      </div>
+    </div>
+
+    <!-- Threat Log -->
+    <section class="card">
+      <div class="card-header">
+        <h2>🔍 Recent Threat Log</h2>
+        <button id="clearLogs" class="btn-sm">Clear</button>
+      </div>
+      <div id="threatLog" class="threat-log">
+        <div class="empty-state">
+          <div class="empty-icon">🛡️</div>
+          <p>No threats detected yet</p>
+          <small>Messages are being monitored in real-time</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="card">
+      <h2>⚡ Quick Actions</h2>
+      <div class="action-grid">
+        <button id="scanPage" class="action-btn">
+          <span class="action-icon">🔎</span>
+          <span>Scan Page</span>
+        </button>
+        <button id="openDashboard" class="action-btn">
+          <span class="action-icon">📊</span>
+          <span>Web Dashboard</span>
+        </button>
+        <button id="reportPage" class="action-btn">
+          <span class="action-icon">🚨</span>
+          <span>Report Page</span>
+        </button>
+        <button id="toggleScan" class="action-btn active">
+          <span class="action-icon">✅</span>
+          <span>Scanning ON</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <footer class="footer">
+      <div class="status-indicator" id="statusDot"></div>
+      <span id="statusText">Connecting...</span>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>

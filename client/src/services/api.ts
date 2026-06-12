@@ -1,0 +1,39 @@
+import axios from 'axios';
+
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  timeout: 15000,
+  headers: { 'Content-Type': 'application/json' },
+});
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('safesphere_token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    if (error.response?.status === 401) {
+      const refreshToken = localStorage.getItem('safesphere_refresh_token');
+      if (refreshToken && !error.config._retry) {
+        error.config._retry = true;
+        try {
+          const res = await axios.post(`${api.defaults.baseURL}/auth/refresh`, { refreshToken });
+          const { token } = res.data.data;
+          localStorage.setItem('safesphere_token', token);
+          error.config.headers.Authorization = `Bearer ${token}`;
+          return api(error.config);
+        } catch {
+          localStorage.removeItem('safesphere_token');
+          localStorage.removeItem('safesphere_refresh_token');
+          window.location.href = '/login';
+        }
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+export default api;

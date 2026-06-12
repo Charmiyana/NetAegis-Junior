@@ -1,0 +1,80 @@
+:root {
+  --bg: #050810;
+  --card: #0c1020;
+  --border: rgba(255,255,255,0.06);
+  --cyan: #00d4ff;
+  --purple: #7c3aed;
+  --text: #e5e7eb;
+  --muted: #6b7280;
+  --danger: #ef4444;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+.container { max-width: 680px; margin: 0 auto; padding: 40px 20px; }
+
+.header { text-align: center; margin-bottom: 32px; }
+.logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; }
+.logo h1 { font-size: 24px; background: linear-gradient(135deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.shield-icon { color: var(--cyan); }
+.subtitle { color: var(--muted); font-size: 14px; }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
+.field input[type="url"],
+.field input[type="password"] {
+  width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04); color: var(--text); font-size: 14px; outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus { border-color: rgba(0,212,255,0.3); }
+.field small { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+.field input[type="range"] { width: 100%; accent-color: var(--cyan); }
+.range-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.toggle-group { display: flex; flex-direction: column; gap: 12px; }
+.toggle { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.toggle input { display: none; }
+.toggle-slider {
+  width: 44px; height: 24px; border-radius: 12px; background: rgba(255,255,255,0.1);
+  position: relative; transition: background 0.3s; flex-shrink: 0;
+}
+.toggle-slider::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+  border-radius: 50%; background: white; transition: transform 0.3s;
+}
+.toggle input:checked + .toggle-slider { background: var(--cyan); }
+.toggle input:checked + .toggle-slider::after { transform: translateX(20px); }
+.toggle-label { font-size: 14px; }
+
+.platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.platform-toggle {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.02); cursor: pointer;
+  font-size: 13px; transition: all 0.2s;
+}
+.platform-toggle:has(input:checked) { border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.05); }
+.platform-toggle input { accent-color: var(--cyan); }
+
+.btn {
+  padding: 10px 20px; border-radius: 10px; border: none; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; margin-right: 8px; margin-top: 8px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--cyan), #0084ff); color: white; }
+.btn-primary:hover { box-shadow: 0 8px 24px rgba(0,212,255,0.25); transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+.btn-danger { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+.btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+.actions { display: flex; gap: 12px; margin-top: 24px; }
+.actions .btn { flex: 1; text-align: center; padding: 14px; font-size: 15px; }
+
+.status { margin-top: 8px; padding: 8px 12px; border-radius: 8px; font-size: 13px; display: none; }
+.status.success { display: block; background: rgba(16,185,129,0.1); color: #10b981; border: 1px solid rgba(16,185,129,0.2); }
+.status.error { display: block; background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
