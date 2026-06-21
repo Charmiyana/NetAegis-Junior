@@ -1,4 +1,4 @@
-// SafeSphere AI - useAnalysis Hook
+// NetAegis Junior - useAnalysis Hook
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { analysisService } from '../services/analysisService';

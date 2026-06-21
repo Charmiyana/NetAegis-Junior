@@ -1,4 +1,4 @@
-// SafeSphere Guardian — Dashboard Script
+// NetAegis Junior Guardian — Dashboard Script
 (function() {
   const $ = id => document.getElementById(id);
 

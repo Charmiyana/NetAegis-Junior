@@ -1,4 +1,4 @@
-// SafeSphere AI - Complete Type Definitions
+// NetAegis Junior - Complete Type Definitions
 
 export type RiskLevel = 'safe' | 'low' | 'moderate' | 'high' | 'critical';
 

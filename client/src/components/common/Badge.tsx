@@ -1,4 +1,4 @@
-// SafeSphere AI - Badge Component
+// NetAegis Junior - Badge Component
 
 import { motion } from 'framer-motion';
 import {

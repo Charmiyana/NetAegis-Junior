@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - API Utility
- * Handles all communication with the SafeSphere backend server.
+ * NetAegis Junior Guardian - API Utility
+ * Handles all communication with the NetAegis Junior backend server.
  */
 
-const SafeSphereAPI = (() => {
+const NetAegisAPI = (() => {
   const DEFAULT_BASE_URL = 'http://localhost:5000/api';
   const MAX_RETRIES = 3;
   const RETRY_DELAY_MS = 1000;
@@ -16,7 +16,7 @@ const SafeSphereAPI = (() => {
       const result = await chrome.storage.local.get('settings');
       return (result.settings && result.settings.apiUrl) || DEFAULT_BASE_URL;
     } catch (err) {
-      console.warn('[SafeSphere API] Could not read settings, using default URL:', err.message);
+      console.warn('[NetAegis API] Could not read settings, using default URL:', err.message);
       return DEFAULT_BASE_URL;
     }
   }
@@ -29,7 +29,7 @@ const SafeSphereAPI = (() => {
       const result = await chrome.storage.local.get('authToken');
       return result.authToken || null;
     } catch (err) {
-      console.warn('[SafeSphere API] Could not read auth token:', err.message);
+      console.warn('[NetAegis API] Could not read auth token:', err.message);
       return null;
     }
   }
@@ -79,7 +79,7 @@ const SafeSphereAPI = (() => {
         clearTimeout(timeoutId);
 
         if (response.status === 401) {
-          console.error('[SafeSphere API] Authentication failed. Token may be invalid.');
+          console.error('[NetAegis API] Authentication failed. Token may be invalid.');
           return {
             success: false,
             error: 'Authentication failed. Please check your credentials in settings.',
@@ -89,7 +89,7 @@ const SafeSphereAPI = (() => {
 
         if (response.status === 429) {
           const retryAfter = parseInt(response.headers.get('Retry-After') || '5', 10);
-          console.warn(`[SafeSphere API] Rate limited. Retrying after ${retryAfter}s...`);
+          console.warn(`[NetAegis API] Rate limited. Retrying after ${retryAfter}s...`);
           await sleep(retryAfter * 1000);
           continue;
         }
@@ -107,9 +107,9 @@ const SafeSphereAPI = (() => {
         const isAbort = err.name === 'AbortError';
 
         if (isAbort) {
-          console.warn(`[SafeSphere API] Request timeout (attempt ${attempt}/${retries})`);
+          console.warn(`[NetAegis API] Request timeout (attempt ${attempt}/${retries})`);
         } else {
-          console.warn(`[SafeSphere API] Request failed (attempt ${attempt}/${retries}):`, err.message);
+          console.warn(`[NetAegis API] Request failed (attempt ${attempt}/${retries}):`, err.message);
         }
 
         if (isLastAttempt) {
@@ -209,5 +209,5 @@ const SafeSphereAPI = (() => {
 })();
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = SafeSphereAPI;
+  module.exports = NetAegisAPI;
 }

@@ -1,0 +1,24 @@
+2026-06-13 10:53:30 [error]: Error: Transform failed with 1 error:
+C:\Users\Dell\Downloads\Stanley\server\src\routes\threats.ts:149:21: ERROR: Syntax error "`"
+    at failureErrorWithLog (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:1748:15)
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:1017:50
+    at responseCallbacks.<computed> (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:884:9)
+    at handleIncomingPacket (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:939:12)
+    at Socket.readFromStdout (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:862:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+2026-06-13 10:53:30 [error]: Error: Transform failed with 1 error:
+C:\Users\Dell\Downloads\Stanley\server\src\routes\threats.ts:149:21: ERROR: Syntax error "`"
+    at failureErrorWithLog (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:1748:15)
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:1017:50
+    at responseCallbacks.<computed> (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:884:9)
+    at handleIncomingPacket (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:939:12)
+    at Socket.readFromStdout (C:\Users\Dell\Downloads\Stanley\server\node_modules\esbuild\lib\main.js:862:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:563:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+    at Readable.push (node:internal/streams/readable:394:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

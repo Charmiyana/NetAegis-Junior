@@ -1,4 +1,4 @@
-# SafeSphere AI — API Documentation
+# NetAegis Junior — API Documentation
 
 **Base URL**: `http://localhost:5000/api`
 

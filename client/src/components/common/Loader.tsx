@@ -1,4 +1,4 @@
-// SafeSphere AI - Loader Component
+// NetAegis Junior - Loader Component
 
 import { motion } from 'framer-motion';
 import { Shield } from 'lucide-react';

@@ -25,6 +25,7 @@ export interface IUser extends Document {
   email: string;
   password: string;
   role: 'parent' | 'teacher' | 'child' | 'admin';
+  parentEmail?: string;
   phone: string;
   avatar: string;
   children: mongoose.Types.ObjectId[];
@@ -101,6 +102,7 @@ const UserSchema = new Schema<IUser>(
       },
       default: 'parent',
     },
+    parentEmail: { type: String, lowercase: true },
     phone: { type: String, trim: true, default: '' },
     avatar: { type: String, default: '' },
     children: [{ type: Schema.Types.ObjectId, ref: 'Child' }],

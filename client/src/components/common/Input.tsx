@@ -1,4 +1,4 @@
-// SafeSphere AI - Input Component
+// NetAegis Junior - Input Component
 
 import { type InputHTMLAttributes, type TextareaHTMLAttributes, type ReactNode, useState } from 'react';
 import { motion } from 'framer-motion';

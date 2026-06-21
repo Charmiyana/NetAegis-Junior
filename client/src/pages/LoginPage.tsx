@@ -32,7 +32,7 @@ export default function LoginPage() {
           <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 4, repeat: Infinity }} className="mb-8">
             <Shield className="w-24 h-24 text-cyan-400 mx-auto" style={{ filter: 'drop-shadow(0 0 30px rgba(0,212,255,0.3))' }} />
           </motion.div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-4">SafeSphere AI</h1>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent mb-4">NetAegis Junior</h1>
           <p className="text-gray-400 text-lg">Protecting children in the digital world</p>
         </motion.div>
       </div>
@@ -42,10 +42,10 @@ export default function LoginPage() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-2 mb-8 justify-center">
             <Shield className="w-8 h-8 text-cyan-400" />
-            <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">SafeSphere AI</span>
+            <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">NetAegis Junior</span>
           </div>
           <h2 className="text-2xl font-bold text-white mb-2">Welcome back</h2>
-          <p className="text-gray-400 mb-8">Sign in to your SafeSphere account</p>
+          <p className="text-gray-400 mb-8">Sign in to your NetAegis Junior account</p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>

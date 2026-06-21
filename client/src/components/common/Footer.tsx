@@ -38,7 +38,7 @@ export default function Footer() {
           <div className="col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <Shield className="w-8 h-8 text-cyan-400" />
-              <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">SafeSphere AI</span>
+              <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">NetAegis Junior</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
               Protecting children in the digital world with AI-powered cyber safety monitoring and real-time threat detection.
@@ -69,7 +69,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-600">© {new Date().getFullYear()} SafeSphere AI. All rights reserved.</p>
+          <p className="text-sm text-gray-600">© {new Date().getFullYear()} NetAegis Junior. All rights reserved.</p>
           <p className="text-sm text-gray-600">Made with 🛡️ for a safer digital world</p>
         </div>
       </div>

@@ -1,5 +1,5 @@
 /**
- * SafeSphere Guardian - Content Script Detector
+ * NetAegis Junior Guardian - Content Script Detector
  * Main content script that runs on supported platforms.
  * Uses MutationObserver to watch for new messages and batch-scans them.
  */
@@ -8,7 +8,7 @@
   const SCAN_DEBOUNCE_MS = 1500;
   const BATCH_SIZE = 10;
   const MIN_TEXT_LENGTH = 3;
-  const SCAN_ATTR = 'data-safesphere-scanned';
+  const SCAN_ATTR = 'data-netaegis-scanned';
 
   let debounceTimer = null;
   let messageQueue = [];
@@ -21,32 +21,32 @@
    */
   async function init() {
     // Detect platform adapter
-    if (typeof window.SafeSpherePlatform !== 'undefined') {
-      platformAdapter = window.SafeSpherePlatform;
+    if (typeof window.NetAegisPlatform !== 'undefined') {
+      platformAdapter = window.NetAegisPlatform;
     } else {
-      console.warn('[SafeSphere Detector] No platform adapter found. Detector idle.');
+      console.warn('[NetAegis Detector] No platform adapter found. Detector idle.');
       return;
     }
 
     // Check if monitoring is enabled and platform is active
     try {
-      const settings = await SafeSphereStorage.getSettings();
+      const settings = await NetAegisStorage.getSettings();
       isMonitoringEnabled = settings.monitoringEnabled;
       const platformName = platformAdapter.getPlatformName();
       if (settings.platforms && settings.platforms[platformName] === false) {
-        console.log(`[SafeSphere Detector] Monitoring disabled for ${platformName}.`);
+        console.log(`[NetAegis Detector] Monitoring disabled for ${platformName}.`);
         return;
       }
     } catch (err) {
-      console.warn('[SafeSphere Detector] Could not read settings:', err.message);
+      console.warn('[NetAegis Detector] Could not read settings:', err.message);
     }
 
     if (!isMonitoringEnabled) {
-      console.log('[SafeSphere Detector] Monitoring is globally disabled.');
+      console.log('[NetAegis Detector] Monitoring is globally disabled.');
       return;
     }
 
-    console.log(`[SafeSphere Detector] Active on ${platformAdapter.getPlatformName()}`);
+    console.log(`[NetAegis Detector] Active on ${platformAdapter.getPlatformName()}`);
 
     // Initial scan of existing messages
     scanExistingMessages();
@@ -172,10 +172,10 @@
         el.setAttribute(SCAN_ATTR, 'pending');
 
         // Generate a unique ID for this element
-        let elementId = el.getAttribute('data-safesphere-id');
+        let elementId = el.getAttribute('data-netaegis-id');
         if (!elementId) {
-          elementId = `ss_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
-          el.setAttribute('data-safesphere-id', elementId);
+          elementId = `na_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
+          el.setAttribute('data-netaegis-id', elementId);
         }
 
         messageQueue.push({
@@ -190,7 +190,7 @@
       processQueue();
 
     } catch (err) {
-      console.error('[SafeSphere Detector] Error scanning messages:', err);
+      console.error('[NetAegis Detector] Error scanning messages:', err);
     }
   }
 
@@ -224,7 +224,7 @@
         processScanResults(response.results, elementMap);
       }
     }).catch(err => {
-      console.warn('[SafeSphere Detector] Error sending batch to background:', err.message);
+      console.warn('[NetAegis Detector] Error sending batch to background:', err.message);
       // Mark elements as scan-failed so they can be retried
       batch.forEach(m => {
         if (m.element) m.element.setAttribute(SCAN_ATTR, 'failed');
@@ -251,7 +251,7 @@
 
       // Try to find element by data attribute if not in map
       if (!element) {
-        element = document.querySelector(`[data-safesphere-id="${elementId}"]`);
+        element = document.querySelector(`[data-netaegis-id="${elementId}"]`);
       }
 
       if (!element) continue;
@@ -261,15 +261,15 @@
 
       // Apply highlighting if threat detected
       if (result.isThreat && result.threatLevel) {
-        SafeSphereHighlighter.highlightMessage(
+        NetAegisHighlighter.highlightMessage(
           element,
           result.threatLevel,
           result.threatType || 'unknown'
         );
 
         // Store threat data on element for tooltip access
-        element.setAttribute('data-safesphere-score', result.riskScore || 0);
-        element.setAttribute('data-safesphere-explanation', result.explanation || '');
+        element.setAttribute('data-netaegis-score', result.riskScore || 0);
+        element.setAttribute('data-netaegis-explanation', result.explanation || '');
       }
     }
   }
@@ -298,7 +298,7 @@
   setInterval(retryScanFailed, 30000);
 
   // Expose for testing
-  window.SafeSphereDetector = {
+  window.NetAegisDetector = {
     init,
     scanExistingMessages,
     retryScanFailed,

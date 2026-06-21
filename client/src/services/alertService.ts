@@ -1,4 +1,4 @@
-// SafeSphere AI - Alert Service
+// NetAegis Junior - Alert Service
 
 import api from './api';
 import type { Alert, AlertFilters, ApiResponse, PaginatedResponse } from '../types';

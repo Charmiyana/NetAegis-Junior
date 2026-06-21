@@ -1,5 +1,5 @@
 /**
- * SafeSphere Guardian - Popup Script
+ * NetAegis Junior Guardian - Popup Script
  * Handles popup UI interactions, stats display, and settings.
  */
 

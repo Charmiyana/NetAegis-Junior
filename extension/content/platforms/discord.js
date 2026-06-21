@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Discord Platform Adapter
+ * NetAegis Junior Guardian - Discord Platform Adapter
  * Selectors and extraction logic for discord.com message content.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'ol[data-list-id="chat-messages"]',

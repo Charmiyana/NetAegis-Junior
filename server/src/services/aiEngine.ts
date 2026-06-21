@@ -117,7 +117,7 @@ const KEYWORD_DB: Record<string, { keywords: string[]; weight: number }> = {
 /*  OpenAI system prompt                                               */
 /* ------------------------------------------------------------------ */
 
-const SYSTEM_PROMPT = `You are SafeSphere AI, an advanced child safety threat detection engine.
+const SYSTEM_PROMPT = `You are NetAegis Junior, an advanced child safety threat detection engine.
 Analyze the following text for potential online safety threats targeting children and young people.
 
 Evaluate for these categories:
@@ -158,7 +158,7 @@ Be thorough but avoid false positives. Context matters. A message about a school
 /* ------------------------------------------------------------------ */
 
 /**
- * Core AI Threat Detection Engine for SafeSphere.
+ * Core AI Threat Detection Engine for NetAegis Junior.
  *
  * Uses OpenAI chat completions when an API key is configured;
  * falls back to a comprehensive keyword-based mock engine otherwise.

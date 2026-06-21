@@ -2,10 +2,10 @@ import { motion } from 'framer-motion';
 import { Star, Quote } from 'lucide-react';
 
 const testimonials = [
-  { name: 'Sarah Mitchell', role: 'Parent of 2', quote: 'SafeSphere detected a grooming attempt on my daughter\'s Instagram before it escalated. The instant alert gave me time to act. This platform is a lifesaver.', rating: 5, avatar: 'SM' },
-  { name: 'David Chen', role: 'School Principal', quote: 'We deployed SafeSphere across our school. The anonymous monitoring and teacher dashboard give us incredible insights into student safety without compromising privacy.', rating: 5, avatar: 'DC' },
+  { name: 'Sarah Mitchell', role: 'Parent of 2', quote: 'NetAegis Junior detected a grooming attempt on my daughter\'s Instagram before it escalated. The instant alert gave me time to act. This platform is a lifesaver.', rating: 5, avatar: 'SM' },
+  { name: 'David Chen', role: 'School Principal', quote: 'We deployed NetAegis Junior across our school. The anonymous monitoring and teacher dashboard give us incredible insights into student safety without compromising privacy.', rating: 5, avatar: 'DC' },
   { name: 'Emily Rodriguez', role: 'Mother & Teacher', quote: 'The AI chatbot teaches my kids about online safety in a way they actually enjoy. The quizzes and badges keep them engaged while learning crucial skills.', rating: 5, avatar: 'ER' },
-  { name: 'Michael Turner', role: 'Father of 3', quote: 'The Chrome extension caught a phishing link in my son\'s Discord messages. SafeSphere\'s threat detection is incredibly accurate and the alerts are immediate.', rating: 5, avatar: 'MT' },
+  { name: 'Michael Turner', role: 'Father of 3', quote: 'The Chrome extension caught a phishing link in my son\'s Discord messages. NetAegis Junior\'s threat detection is incredibly accurate and the alerts are immediate.', rating: 5, avatar: 'MT' },
 ];
 
 export default function Testimonials() {
@@ -15,7 +15,7 @@ export default function Testimonials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Trusted by Families Worldwide</h2>
-          <p className="text-gray-400 max-w-xl mx-auto">See what parents and educators are saying about SafeSphere AI.</p>
+          <p className="text-gray-400 max-w-xl mx-auto">See what parents and educators are saying about NetAegis Junior.</p>
         </motion.div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {testimonials.map((t, i) => (

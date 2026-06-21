@@ -20,7 +20,7 @@ export default function SettingsPage() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-2xl mx-auto space-y-6">
-      <div><h1 className="text-2xl font-bold text-white flex items-center gap-2"><Settings className="w-6 h-6 text-gray-400" /> Settings</h1><p className="text-gray-400 text-sm">Manage your SafeSphere preferences</p></div>
+      <div><h1 className="text-2xl font-bold text-white flex items-center gap-2"><Settings className="w-6 h-6 text-gray-400" /> Settings</h1><p className="text-gray-400 text-sm">Manage your NetAegis Junior preferences</p></div>
 
       {/* Notifications */}
       <div className="p-6 rounded-2xl bg-[#0c1020]/80 border border-white/[0.06]">

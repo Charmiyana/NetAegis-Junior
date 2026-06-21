@@ -195,7 +195,7 @@ export class RiskEngine {
   private buildDetailedReport(analysis: ThreatAnalysis): string {
     const sections: string[] = [];
 
-    sections.push(`=== SafeSphere Risk Assessment Report ===`);
+    sections.push(`=== NetAegis Junior Risk Assessment Report ===`);
     sections.push(`Overall Score: ${analysis.overallScore}/100`);
     sections.push(`Risk Level: ${analysis.riskLevel.toUpperCase()}`);
     sections.push(`Confidence: ${analysis.confidence}%`);

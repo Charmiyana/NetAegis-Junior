@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Chrome Storage Utility
+ * NetAegis Junior Guardian - Chrome Storage Utility
  * Manages all persistent data: settings, auth, threat logs, and statistics.
  */
 
-const SafeSphereStorage = (() => {
+const NetAegisStorage = (() => {
 
   const DEFAULT_SETTINGS = {
     apiUrl: 'http://localhost:5000/api',
@@ -57,7 +57,7 @@ const SafeSphereStorage = (() => {
       const stored = result.settings || {};
       return { ...DEFAULT_SETTINGS, ...stored, platforms: { ...DEFAULT_SETTINGS.platforms, ...(stored.platforms || {}) } };
     } catch (err) {
-      console.error('[SafeSphere Storage] Error reading settings:', err);
+      console.error('[NetAegis Storage] Error reading settings:', err);
       return { ...DEFAULT_SETTINGS };
     }
   }
@@ -75,7 +75,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.set({ settings: merged });
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error saving settings:', err);
+      console.error('[NetAegis Storage] Error saving settings:', err);
       return false;
     }
   }
@@ -88,7 +88,7 @@ const SafeSphereStorage = (() => {
       const result = await chrome.storage.local.get('authToken');
       return result.authToken || null;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error reading auth token:', err);
+      console.error('[NetAegis Storage] Error reading auth token:', err);
       return null;
     }
   }
@@ -101,7 +101,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.set({ authToken: token });
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error saving auth token:', err);
+      console.error('[NetAegis Storage] Error saving auth token:', err);
       return false;
     }
   }
@@ -114,7 +114,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.remove('authToken');
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error clearing auth token:', err);
+      console.error('[NetAegis Storage] Error clearing auth token:', err);
       return false;
     }
   }
@@ -136,7 +136,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.set({ threatLogs: trimmed });
       return entry;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error adding threat log:', err);
+      console.error('[NetAegis Storage] Error adding threat log:', err);
       return null;
     }
   }
@@ -149,7 +149,7 @@ const SafeSphereStorage = (() => {
       const result = await chrome.storage.local.get('threatLogs');
       return result.threatLogs || [];
     } catch (err) {
-      console.error('[SafeSphere Storage] Error reading threat logs:', err);
+      console.error('[NetAegis Storage] Error reading threat logs:', err);
       return [];
     }
   }
@@ -162,7 +162,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.set({ threatLogs: [] });
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error clearing threat logs:', err);
+      console.error('[NetAegis Storage] Error clearing threat logs:', err);
       return false;
     }
   }
@@ -180,7 +180,7 @@ const SafeSphereStorage = (() => {
         platformScans: { ...DEFAULT_STATS.platformScans, ...(stored.platformScans || {}) }
       };
     } catch (err) {
-      console.error('[SafeSphere Storage] Error reading stats:', err);
+      console.error('[NetAegis Storage] Error reading stats:', err);
       return { ...DEFAULT_STATS };
     }
   }
@@ -199,14 +199,14 @@ const SafeSphereStorage = (() => {
       } else if (stats.hasOwnProperty(key)) {
         stats[key] += amount;
       } else {
-        console.warn(`[SafeSphere Storage] Unknown stat key: ${key}`);
+        console.warn(`[NetAegis Storage] Unknown stat key: ${key}`);
         return false;
       }
       stats.lastScanTime = new Date().toISOString();
       await chrome.storage.local.set({ stats });
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error incrementing stat:', err);
+      console.error('[NetAegis Storage] Error incrementing stat:', err);
       return false;
     }
   }
@@ -219,7 +219,7 @@ const SafeSphereStorage = (() => {
       await chrome.storage.local.set({ stats: { ...DEFAULT_STATS } });
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error resetting stats:', err);
+      console.error('[NetAegis Storage] Error resetting stats:', err);
       return false;
     }
   }
@@ -240,7 +240,7 @@ const SafeSphereStorage = (() => {
         threatLogs: logs
       };
     } catch (err) {
-      console.error('[SafeSphere Storage] Error exporting data:', err);
+      console.error('[NetAegis Storage] Error exporting data:', err);
       return null;
     }
   }
@@ -257,11 +257,11 @@ const SafeSphereStorage = (() => {
           stats: { ...DEFAULT_STATS },
           threatLogs: []
         });
-        console.log('[SafeSphere Storage] Initialized with default settings.');
+        console.log('[NetAegis Storage] Initialized with default settings.');
       }
       return true;
     } catch (err) {
-      console.error('[SafeSphere Storage] Error initializing storage:', err);
+      console.error('[NetAegis Storage] Error initializing storage:', err);
       return false;
     }
   }
@@ -286,5 +286,5 @@ const SafeSphereStorage = (() => {
 })();
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = SafeSphereStorage;
+  module.exports = NetAegisStorage;
 }

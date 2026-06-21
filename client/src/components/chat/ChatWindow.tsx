@@ -15,7 +15,7 @@ export default function ChatWindow({ messages, isLoading }: { messages: Message[
           <div className="w-16 h-16 mx-auto rounded-2xl bg-cyan-500/10 flex items-center justify-center mb-4">
             <Shield className="w-8 h-8 text-cyan-400" />
           </div>
-          <h3 className="text-lg font-semibold text-white mb-2">SafeSphere Safety Assistant</h3>
+          <h3 className="text-lg font-semibold text-white mb-2">NetAegis Junior Safety Assistant</h3>
           <p className="text-gray-400 text-sm max-w-md mx-auto">Hi there! 👋 I'm your AI safety assistant. Ask me anything about staying safe online!</p>
         </div>
       )}

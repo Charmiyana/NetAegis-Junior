@@ -43,7 +43,7 @@ router.post('/report', async (req: Request, res: Response, next: NextFunction) =
     const alert = await Alert.create({
       threatType: threatType || 'unknown', severity: 'moderate', riskScore: 60,
       platform: platform || 'unknown', message: text?.substring(0, 500) || 'Reported from extension',
-      aiExplanation: 'Manually reported from SafeSphere Guardian extension', status: 'active',
+      aiExplanation: 'Manually reported from NetAegis Junior Guardian extension', status: 'active',
       evidence: [{ text: text?.substring(0, 200), category: 'user_report', severity: 'moderate' }],
       recommendations: ['Review the reported content', 'Monitor future interactions'],
     });

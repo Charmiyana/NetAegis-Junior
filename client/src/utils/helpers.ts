@@ -1,4 +1,4 @@
-// SafeSphere AI - Helper Utility Functions
+// NetAegis Junior - Helper Utility Functions
 
 import type { RiskLevel } from '../types';
 import { RISK_COLORS, RISK_LABELS } from './constants';

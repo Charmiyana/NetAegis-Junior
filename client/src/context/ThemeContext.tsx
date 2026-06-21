@@ -1,4 +1,4 @@
-// SafeSphere AI - Theme Context
+// NetAegis Junior - Theme Context
 
 import { createContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 
@@ -18,7 +18,7 @@ export const ThemeContext = createContext<ThemeContextType>({
   isDark: true,
 });
 
-const THEME_KEY = 'safesphere_theme';
+const THEME_KEY = 'netaegis_theme';
 
 function getSystemPreference(): Theme {
   if (typeof window !== 'undefined' && window.matchMedia) {

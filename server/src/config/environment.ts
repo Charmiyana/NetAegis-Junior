@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 /**
- * Centralized environment configuration for SafeSphere AI.
+ * Centralized environment configuration for NetAegis Junior.
  * All environment variables are loaded from process.env with sensible defaults.
  */
 export const env = {
@@ -11,14 +11,14 @@ export const env = {
   PORT: parseInt(process.env.PORT || '5000', 10),
 
   /** MongoDB connection URI */
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/safesphere',
+  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://localhost:27017/netaegis-junior',
 
   /** Secret used to sign access JWTs */
-  JWT_SECRET: process.env.JWT_SECRET || 'safesphere-jwt-secret-change-in-production',
+  JWT_SECRET: process.env.JWT_SECRET || 'netaegis-junior-jwt-secret-change-in-production',
 
   /** Secret used to sign refresh JWTs */
   JWT_REFRESH_SECRET:
-    process.env.JWT_REFRESH_SECRET || 'safesphere-jwt-refresh-secret-change-in-production',
+    process.env.JWT_REFRESH_SECRET || 'netaegis-junior-jwt-refresh-secret-change-in-production',
 
   /** Access token expiry (e.g. '15m', '1h') */
   JWT_EXPIRE: process.env.JWT_EXPIRE || '15m',

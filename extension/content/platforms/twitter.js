@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Twitter/X Platform Adapter
+ * NetAegis Junior Guardian - Twitter/X Platform Adapter
  * Selectors and extraction logic for twitter.com and x.com DM messages.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'section[role="region"] div[data-testid="DmActivityViewport"]',

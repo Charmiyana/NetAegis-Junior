@@ -1,10 +1,10 @@
-// SafeSphere AI - Auth Service
+// NetAegis Junior - Auth Service
 
 import api from './api';
 import type { User, AuthTokens, LoginRequest, RegisterRequest, ApiResponse } from '../types';
 
-const TOKEN_KEY = 'safesphere_tokens';
-const USER_KEY = 'safesphere_user';
+const TOKEN_KEY = 'netaegis_tokens';
+const USER_KEY = 'netaegis_user';
 
 export const authService = {
   async login(credentials: LoginRequest): Promise<{ user: User; tokens: AuthTokens }> {

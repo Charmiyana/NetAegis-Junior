@@ -18,7 +18,7 @@ export default function SecurityOverview() {
               <Lock className="w-4 h-4" /> Security & Privacy
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Your Family's Data is Sacred</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">We built SafeSphere with security-first architecture. Your children's data never leaves our encrypted infrastructure, and we never sell or share personal information with third parties.</p>
+            <p className="text-gray-400 mb-8 leading-relaxed">We built NetAegis Junior with security-first architecture. Your children's data never leaves our encrypted infrastructure, and we never sell or share personal information with third parties.</p>
             <div className="space-y-4">
               {securityFeatures.map((f, i) => (
                 <motion.div key={f.title} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}

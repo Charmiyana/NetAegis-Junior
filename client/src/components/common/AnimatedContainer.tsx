@@ -1,4 +1,4 @@
-// SafeSphere AI - AnimatedContainer Component
+// NetAegis Junior - AnimatedContainer Component
 
 import { type ReactNode } from 'react';
 import { motion, type Variants } from 'framer-motion';

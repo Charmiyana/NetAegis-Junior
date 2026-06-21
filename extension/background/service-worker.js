@@ -1,5 +1,5 @@
 /**
- * SafeSphere Guardian - Background Service Worker
+ * NetAegis Junior Guardian - Background Service Worker
  * Handles API communication, notifications, badge updates,
  * threat logging, and coordination between content scripts and popup.
  */
@@ -15,13 +15,13 @@ const NOTIFICATION_ICON = 'assets/icon-128.png';
  * Initialize extension on install or update.
  */
 chrome.runtime.onInstalled.addListener(async (details) => {
-  console.log('[SafeSphere Worker] Extension installed/updated:', details.reason);
+  console.log('[NetAegis Worker] Extension installed/updated:', details.reason);
 
-  await SafeSphereStorage.initialize();
+  await NetAegisStorage.initialize();
 
   // Set up periodic alarm for health checks
-  chrome.alarms.create('safesphere-health-check', { periodInMinutes: 30 });
-  chrome.alarms.create('safesphere-stats-sync', { periodInMinutes: 60 });
+  chrome.alarms.create('netaegis-health-check', { periodInMinutes: 30 });
+  chrome.alarms.create('netaegis-stats-sync', { periodInMinutes: 60 });
 
   // Set initial badge
   updateBadge(0);
@@ -36,9 +36,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
  * Handle startup.
  */
 chrome.runtime.onStartup.addListener(async () => {
-  console.log('[SafeSphere Worker] Extension started.');
-  await SafeSphereStorage.initialize();
-  await SafeSphereStorage.incrementStat('sessionsCount');
+  console.log('[NetAegis Worker] Extension started.');
+  await NetAegisStorage.initialize();
+  await NetAegisStorage.incrementStat('sessionsCount');
   updateBadge(0);
 });
 
@@ -76,27 +76,27 @@ async function handleMessage(message, sender, sendResponse) {
       }
 
       case 'GET_STATS': {
-        const stats = await SafeSphereStorage.getStats();
+        const stats = await NetAegisStorage.getStats();
         sendResponse({ stats });
         break;
       }
 
       case 'GET_THREATS': {
-        const logs = await SafeSphereStorage.getThreatLogs();
+        const logs = await NetAegisStorage.getThreatLogs();
         const limit = message.limit || 50;
         sendResponse({ threats: logs.slice(0, limit) });
         break;
       }
 
       case 'CLEAR_THREATS': {
-        await SafeSphereStorage.clearThreatLogs();
+        await NetAegisStorage.clearThreatLogs();
         updateBadge(0);
         sendResponse({ success: true });
         break;
       }
 
       case 'TOGGLE_MONITORING': {
-        await SafeSphereStorage.saveSettings({ monitoringEnabled: message.enabled });
+        await NetAegisStorage.saveSettings({ monitoringEnabled: message.enabled });
         // Notify all content scripts
         broadcastToTabs({ type: 'TOGGLE_MONITORING', enabled: message.enabled });
         sendResponse({ success: true });
@@ -104,25 +104,25 @@ async function handleMessage(message, sender, sendResponse) {
       }
 
       case 'GET_SETTINGS': {
-        const settings = await SafeSphereStorage.getSettings();
+        const settings = await NetAegisStorage.getSettings();
         sendResponse({ settings });
         break;
       }
 
       case 'SAVE_SETTINGS': {
-        await SafeSphereStorage.saveSettings(message.settings);
+        await NetAegisStorage.saveSettings(message.settings);
         sendResponse({ success: true });
         break;
       }
 
       case 'HEALTH_CHECK': {
-        const health = await SafeSphereAPI.healthCheck();
+        const health = await NetAegisAPI.healthCheck();
         sendResponse(health);
         break;
       }
 
       case 'EXPORT_DATA': {
-        const data = await SafeSphereStorage.exportAllData();
+        const data = await NetAegisStorage.exportAllData();
         sendResponse({ data });
         break;
       }
@@ -131,7 +131,7 @@ async function handleMessage(message, sender, sendResponse) {
         sendResponse({ error: 'Unknown message type: ' + message.type });
     }
   } catch (err) {
-    console.error('[SafeSphere Worker] Error handling message:', err);
+    console.error('[NetAegis Worker] Error handling message:', err);
     sendResponse({ error: err.message });
   }
 }
@@ -143,10 +143,10 @@ async function handleBatchScan(messages) {
   if (!messages || messages.length === 0) return [];
 
   // Increment scan stats
-  await SafeSphereStorage.incrementStat('totalScanned', messages.length);
+  await NetAegisStorage.incrementStat('totalScanned', messages.length);
 
   // Try API first
-  const apiResult = await SafeSphereAPI.batchScan(messages);
+  const apiResult = await NetAegisAPI.batchScan(messages);
 
   if (apiResult.success && apiResult.data && apiResult.data.results) {
     const results = apiResult.data.results;
@@ -155,7 +155,7 @@ async function handleBatchScan(messages) {
   }
 
   // Fallback: local pattern matching if API is unavailable
-  console.warn('[SafeSphere Worker] API unavailable, using local fallback detection.');
+  console.warn('[NetAegis Worker] API unavailable, using local fallback detection.');
   const fallbackResults = messages.map(msg => localThreatDetection(msg));
   await processResults(fallbackResults, messages);
   return fallbackResults;
@@ -165,9 +165,9 @@ async function handleBatchScan(messages) {
  * Handle scanning a single message.
  */
 async function handleSingleScan(text, platform) {
-  await SafeSphereStorage.incrementStat('totalScanned');
+  await NetAegisStorage.incrementStat('totalScanned');
 
-  const apiResult = await SafeSphereAPI.scanMessage(text, platform);
+  const apiResult = await NetAegisAPI.scanMessage(text, platform);
 
   if (apiResult.success && apiResult.data) {
     if (apiResult.data.isThreat) {
@@ -195,11 +195,11 @@ async function processResults(results, messages) {
       const level = (result.threatLevel || 'LOW').toUpperCase();
 
       // Increment threat stats
-      await SafeSphereStorage.incrementStat('threatsDetected');
-      await SafeSphereStorage.incrementStat(`${level.toLowerCase()}Threats`);
+      await NetAegisStorage.incrementStat('threatsDetected');
+      await NetAegisStorage.incrementStat(`${level.toLowerCase()}Threats`);
 
       if (msg.platform) {
-        await SafeSphereStorage.incrementStat(`platform:${msg.platform}`);
+        await NetAegisStorage.incrementStat(`platform:${msg.platform}`);
       }
 
       // Log the threat
@@ -214,7 +214,7 @@ async function processResults(results, messages) {
 
   // Update badge with active threat count
   if (threatCount > 0) {
-    const logs = await SafeSphereStorage.getThreatLogs();
+    const logs = await NetAegisStorage.getThreatLogs();
     const recentThreats = logs.filter(l => {
       const age = Date.now() - new Date(l.timestamp).getTime();
       return age < 24 * 60 * 60 * 1000; // Last 24 hours
@@ -227,7 +227,7 @@ async function processResults(results, messages) {
  * Log a threat to storage.
  */
 async function logThreat(result, messageText, platform) {
-  await SafeSphereStorage.addThreatLog({
+  await NetAegisStorage.addThreatLog({
     threatLevel: result.threatLevel || 'UNKNOWN',
     threatType: result.threatType || 'unknown',
     riskScore: result.riskScore || 0,
@@ -241,11 +241,11 @@ async function logThreat(result, messageText, platform) {
  * Handle incident reporting.
  */
 async function handleReport(data) {
-  const result = await SafeSphereAPI.reportIncident(data);
+  const result = await NetAegisAPI.reportIncident(data);
 
   if (!result.success) {
     // Store locally if API fails
-    await SafeSphereStorage.addThreatLog({
+    await NetAegisStorage.addThreatLog({
       ...data,
       reported: true,
       reportFailed: true
@@ -259,7 +259,7 @@ async function handleReport(data) {
  * Send a browser notification for high-severity threats.
  */
 async function sendThreatNotification(result, platform) {
-  const settings = await SafeSphereStorage.getSettings();
+  const settings = await NetAegisStorage.getSettings();
   if (!settings.notificationsEnabled) return;
 
   const level = (result.threatLevel || '').toUpperCase();
@@ -270,17 +270,17 @@ async function sendThreatNotification(result, platform) {
   if (level === 'LOW' && !settings.notifyLow) return;
 
   try {
-    const notifId = `safesphere_${Date.now()}`;
+    const notifId = `netaegis_${Date.now()}`;
     chrome.notifications.create(notifId, {
       type: 'basic',
       iconUrl: NOTIFICATION_ICON,
-      title: `⚠️ SafeSphere: ${level} Threat Detected`,
+      title: `⚠️ NetAegis Junior: ${level} Threat Detected`,
       message: `${result.threatType || 'Suspicious content'} detected on ${platform || 'unknown platform'}. Tap to view details.`,
       priority: level === 'CRITICAL' ? 2 : 1,
       requireInteraction: level === 'CRITICAL'
     });
   } catch (err) {
-    console.warn('[SafeSphere Worker] Notification error:', err.message);
+    console.warn('[NetAegis Worker] Notification error:', err.message);
   }
 }
 
@@ -288,7 +288,7 @@ async function sendThreatNotification(result, platform) {
  * Handle notification click - open dashboard.
  */
 chrome.notifications.onClicked.addListener((notifId) => {
-  if (notifId.startsWith('safesphere_')) {
+  if (notifId.startsWith('netaegis_')) {
     chrome.tabs.create({ url: 'dashboard/dashboard.html' });
     chrome.notifications.clear(notifId);
   }
@@ -306,7 +306,7 @@ function updateBadge(count) {
       chrome.action.setBadgeText({ text: '' });
     }
   } catch (err) {
-    console.warn('[SafeSphere Worker] Badge update error:', err.message);
+    console.warn('[NetAegis Worker] Badge update error:', err.message);
   }
 }
 
@@ -315,13 +315,13 @@ function updateBadge(count) {
  */
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   switch (alarm.name) {
-    case 'safesphere-health-check':
-      const health = await SafeSphereAPI.healthCheck();
-      console.log('[SafeSphere Worker] Health check:', health.success ? 'OK' : 'FAILED');
+    case 'netaegis-health-check':
+      const health = await NetAegisAPI.healthCheck();
+      console.log('[NetAegis Worker] Health check:', health.success ? 'OK' : 'FAILED');
       break;
 
-    case 'safesphere-stats-sync':
-      console.log('[SafeSphere Worker] Stats sync triggered.');
+    case 'netaegis-stats-sync':
+      console.log('[NetAegis Worker] Stats sync triggered.');
       break;
 
     default:
@@ -343,7 +343,7 @@ async function broadcastToTabs(message) {
       }
     }
   } catch (err) {
-    console.warn('[SafeSphere Worker] Broadcast error:', err.message);
+    console.warn('[NetAegis Worker] Broadcast error:', err.message);
   }
 }
 
@@ -417,4 +417,4 @@ function localThreatDetection(msg) {
   };
 }
 
-console.log('[SafeSphere Worker] Service worker loaded and ready.');
+console.log('[NetAegis Worker] Service worker loaded and ready.');

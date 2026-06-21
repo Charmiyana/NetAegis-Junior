@@ -1,4 +1,4 @@
-# SafeSphere AI — Intelligent Child Cyber Safety Ecosystem
+# NetAegis Junior — Intelligent Child Cyber Safety Ecosystem
 
 <div align="center">
 
@@ -10,7 +10,7 @@
 
 ## Overview
 
-SafeSphere AI is a comprehensive child cyber safety platform that uses artificial intelligence to detect online threats like cyberbullying, grooming, phishing, scams, and harassment across messaging platforms in real-time.
+NetAegis Junior is a comprehensive child cyber safety platform that uses artificial intelligence to detect online threats like cyberbullying, grooming, phishing, scams, and harassment across messaging platforms in real-time.
 
 ### The Three Pillars
 
@@ -52,7 +52,7 @@ npm run dev              # → http://localhost:5173
 1. Open `chrome://extensions` in Chrome
 2. Enable **Developer Mode** (top right)
 3. Click **Load unpacked** → select the `extension/` folder
-4. The SafeSphere Guardian shield icon appears in your toolbar
+4. The NetAegis Junior Guardian shield icon appears in your toolbar
 
 ---
 

@@ -1,4 +1,4 @@
-// SafeSphere AI - Threat Service
+// NetAegis Junior - Threat Service
 
 import api from './api';
 import type { Threat, ThreatAnalysis, ApiResponse, PaginatedResponse } from '../types';

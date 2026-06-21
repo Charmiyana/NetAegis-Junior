@@ -1,4 +1,4 @@
-// SafeSphere AI - Modal Component
+// NetAegis Junior - Modal Component
 
 import { type ReactNode, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';

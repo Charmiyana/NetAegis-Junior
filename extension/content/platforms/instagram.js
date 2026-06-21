@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Instagram Platform Adapter
+ * NetAegis Junior Guardian - Instagram Platform Adapter
  * Selectors and extraction logic for instagram.com DM messages.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'div[role="main"] section > div > div > div > div > div',

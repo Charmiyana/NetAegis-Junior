@@ -23,7 +23,7 @@ export default function ChatbotPage() {
     } catch {
       // Fallback responses
       const lower = text.toLowerCase();
-      let response = "I'm SafeSphere's AI Safety Assistant! 🛡️ Ask me about cyberbullying, phishing, online grooming, privacy, or any other online safety topic!";
+      let response = "I'm NetAegis Junior's AI Safety Assistant! 🛡️ Ask me about cyberbullying, phishing, online grooming, privacy, or any other online safety topic!";
       if (lower.includes('bully')) response = "Cyberbullying is using technology to harass someone. If it happens to you:\n• Don't respond\n• Save evidence\n• Block the bully\n• Tell a trusted adult\n\nYou're never alone! 💙";
       else if (lower.includes('phish') || lower.includes('scam')) response = "Phishing tricks you into sharing personal info. Watch for:\n🚩 Urgent language\n🚩 Suspicious links\n🚩 Requests for passwords\n\nReal companies never ask for your password! ✅";
       else if (lower.includes('groom') || lower.includes('stranger')) response = "Online grooming warning signs:\n🚩 Asking to keep chats secret\n🚩 Requesting photos\n🚩 Too many compliments\n🚩 Wanting to meet in person\n\nAlways tell a trusted adult! 🛡️";

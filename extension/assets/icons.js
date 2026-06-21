@@ -1,10 +1,9 @@
-/**
- * SafeSphere Guardian - Icon Generator
+ * NetAegis Junior Guardian - Icon Generator
  * Generates canvas-based shield icons for the extension.
  * Run this in a browser console or Node canvas to generate PNGs.
  */
 
-const SafeSphereIcons = (() => {
+const NetAegisIcons = (() => {
   /**
    * Draw a shield icon on a canvas context.
    * @param {CanvasRenderingContext2D} ctx
@@ -115,7 +114,7 @@ const SafeSphereIcons = (() => {
 
       await chrome.action.setIcon({ imageData });
     } catch (err) {
-      console.warn('[SafeSphere Icons] Could not set dynamic icons:', err.message);
+      console.warn('[NetAegis Icons] Could not set dynamic icons:', err.message);
     }
   }
 
@@ -128,5 +127,5 @@ const SafeSphereIcons = (() => {
 })();
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = SafeSphereIcons;
+  module.exports = NetAegisIcons;
 }

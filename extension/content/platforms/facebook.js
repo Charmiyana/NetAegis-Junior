@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Facebook / Messenger Platform Adapter
+ * NetAegis Junior Guardian - Facebook / Messenger Platform Adapter
  * Selectors and extraction logic for facebook.com and messenger.com messages.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'div[role="main"] div[aria-label*="Messages"]',

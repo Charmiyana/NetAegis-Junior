@@ -1,4 +1,4 @@
-// SafeSphere AI - Application Constants
+// NetAegis Junior - Application Constants
 
 import type { Feature, PricingPlan, Testimonial, NavItem, Badge, Lesson, QuizQuestion } from '../types';
 
@@ -227,7 +227,7 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Sarah Mitchell',
     role: 'Parent of 3',
-    quote: 'SafeSphere caught cyberbullying messages on my daughter\'s Instagram that I would have never seen. The AI explanation helped me understand the situation and have a meaningful conversation with her.',
+    quote: 'NetAegis Junior caught cyberbullying messages on my daughter\'s Instagram that I would have never seen. The AI explanation helped me understand the situation and have a meaningful conversation with her.',
     avatar: 'SM',
     rating: 5,
   },
@@ -241,14 +241,14 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     name: 'Maria Rodriguez',
     role: 'Parent & Tech Professional',
-    quote: 'As someone in tech, I\'m impressed by SafeSphere\'s AI accuracy. It understands context and doesn\'t just flag random keywords. The threat analysis reports are incredibly detailed.',
+    quote: 'As someone in tech, I\'m impressed by NetAegis Junior\'s AI accuracy. It understands context and doesn\'t just flag random keywords. The threat analysis reports are incredibly detailed.',
     avatar: 'MR',
     rating: 5,
   },
   {
     name: 'James Thompson',
     role: 'School Principal',
-    quote: 'We deployed SafeSphere across our entire school district. The reduction in cyberbullying incidents has been remarkable. Parents and teachers finally have the tools they need.',
+    quote: 'We deployed NetAegis Junior across our entire school district. The reduction in cyberbullying incidents has been remarkable. Parents and teachers finally have the tools they need.',
     avatar: 'JT',
     rating: 5,
   },

@@ -1,22 +1,36 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import Child from '../models/Child.js';
 import AuditLog from '../models/AuditLog.js';
 import { authenticate } from '../middleware/auth.js';
 import { env } from '../config/environment.js';
 import { logger } from '../utils/logger.js';
+import jwt from 'jsonwebtoken';
 
 const router = Router();
 
 /** POST /api/auth/register */
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { name, email, password, role, phone } = req.body;
+    const { name, email, password, role, phone, parentEmail, age } = req.body;
 
     if (!name || !email || !password) {
       res.status(400).json({ success: false, error: { message: 'Name, email, and password are required', code: 'MISSING_FIELDS', statusCode: 400 } });
       return;
+    }
+
+    if (role === 'child' && !parentEmail) {
+      res.status(400).json({ success: false, error: { message: 'Parent email is required for child registration', code: 'MISSING_PARENT_EMAIL', statusCode: 400 } });
+      return;
+    }
+
+    let parentUser = null;
+    if (role === 'child') {
+      parentUser = await User.findOne({ email: parentEmail.toLowerCase(), role: 'parent' });
+      if (!parentUser) {
+        res.status(404).json({ success: false, error: { message: 'Parent account not found. Please ask your parent to register first.', code: 'PARENT_NOT_FOUND', statusCode: 404 } });
+        return;
+      }
     }
 
     const existingUser = await User.findOne({ email: email.toLowerCase() });
@@ -25,32 +39,31 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       return;
     }
 
-    const salt = await bcrypt.genSalt(12);
-    const hashedPassword = await bcrypt.hash(password, salt);
-
+    // Create user (password is automatically hashed by User model pre-save hook)
     const user = await User.create({
       name,
       email: email.toLowerCase(),
-      password: hashedPassword,
+      password,
       role: role || 'parent',
+      parentEmail: role === 'child' ? parentEmail.toLowerCase() : undefined,
       phone: phone || '',
+      lastLogin: new Date()
     });
 
-    const accessToken = jwt.sign(
-      { id: user._id, role: user.role },
-      env.JWT_SECRET,
-      { expiresIn: env.JWT_EXPIRE as any }
-    );
+    if (role === 'child' && parentUser) {
+      const childProfile = await Child.create({
+        name: user.name,
+        age: age || 12,
+        parent: parentUser._id,
+        userAccount: user._id,
+        platforms: ['other'],
+      });
+      parentUser.children.push(childProfile._id as any);
+      await parentUser.save();
+    }
 
-    const refreshToken = jwt.sign(
-      { id: user._id },
-      env.JWT_REFRESH_SECRET,
-      { expiresIn: env.JWT_REFRESH_EXPIRE as any }
-    );
-
-    user.refreshTokens = [refreshToken];
-    user.lastLogin = new Date();
-    await user.save();
+    const accessToken = user.generateAuthToken();
+    const refreshToken = await user.generateRefreshToken();
 
     await AuditLog.create({ user: user._id, action: 'REGISTER', resource: 'auth', details: `User registered as ${role || 'parent'}`, ipAddress: req.ip, userAgent: req.get('user-agent') });
 
@@ -85,18 +98,17 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       return;
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await user.comparePassword(password);
     if (!isMatch) {
       res.status(401).json({ success: false, error: { message: 'Invalid credentials', code: 'INVALID_CREDENTIALS', statusCode: 401 } });
       return;
     }
 
-    const accessToken = jwt.sign({ id: user._id, role: user.role }, env.JWT_SECRET, { expiresIn: env.JWT_EXPIRE as any });
-    const refreshToken = jwt.sign({ id: user._id }, env.JWT_REFRESH_SECRET, { expiresIn: env.JWT_REFRESH_EXPIRE as any });
-
-    user.refreshTokens = [...(user.refreshTokens || []).slice(-4), refreshToken];
     user.lastLogin = new Date();
     await user.save();
+
+    const accessToken = user.generateAuthToken();
+    const refreshToken = await user.generateRefreshToken();
 
     await AuditLog.create({ user: user._id, action: 'LOGIN', resource: 'auth', details: 'User logged in', ipAddress: req.ip, userAgent: req.get('user-agent') });
 
@@ -125,17 +137,15 @@ router.post('/refresh', async (req: Request, res: Response, next: NextFunction) 
     const decoded = jwt.verify(refreshToken, env.JWT_REFRESH_SECRET) as any;
     const user = await User.findById(decoded.id);
 
-    if (!user || !user.refreshTokens?.includes(refreshToken)) {
+    if (!user || !user.refreshTokens?.some((t: any) => t.token === refreshToken)) {
       res.status(401).json({ success: false, error: { message: 'Invalid refresh token', code: 'INVALID_TOKEN', statusCode: 401 } });
       return;
     }
 
-    const newAccessToken = jwt.sign({ id: user._id, role: user.role }, env.JWT_SECRET, { expiresIn: env.JWT_EXPIRE as any });
-    const newRefreshToken = jwt.sign({ id: user._id }, env.JWT_REFRESH_SECRET, { expiresIn: env.JWT_REFRESH_EXPIRE as any });
-
-    user.refreshTokens = user.refreshTokens.filter((t: string) => t !== refreshToken);
-    user.refreshTokens.push(newRefreshToken);
-    await user.save();
+    user.refreshTokens = (user.refreshTokens as any).filter((t: any) => t.token !== refreshToken);
+    
+    const newAccessToken = user.generateAuthToken();
+    const newRefreshToken = await user.generateRefreshToken();
 
     res.json({ success: true, data: { accessToken: newAccessToken, refreshToken: newRefreshToken } });
   } catch (error) {
@@ -149,7 +159,7 @@ router.post('/logout', authenticate, async (req: Request, res: Response, next: N
     const { refreshToken } = req.body;
     const user = await User.findById((req as any).user.id);
     if (user && refreshToken) {
-      user.refreshTokens = (user.refreshTokens || []).filter((t: string) => t !== refreshToken);
+      user.refreshTokens = (user.refreshTokens as any).filter((t: any) => t.token !== refreshToken);
       await user.save();
     }
     res.json({ success: true, data: { message: 'Logged out successfully' } });

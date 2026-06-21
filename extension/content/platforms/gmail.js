@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Gmail Platform Adapter
+ * NetAegis Junior Guardian - Gmail Platform Adapter
  * Selectors and extraction logic for mail.google.com email content.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'div[role="main"] div[role="list"]',

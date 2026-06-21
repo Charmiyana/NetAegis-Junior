@@ -34,3 +34,374 @@
 2026-06-12 15:04:38 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
 2026-06-12 15:04:44 [info]: MongoDB connection attempt 3/3 → mongodb://localhost:27017/safesphere
 2026-06-12 15:04:49 [warn]: Mongoose default connection disconnected
+2026-06-13 02:03:11 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:03:11 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:03:11 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:03:16 [warn]: Mongoose default connection disconnected
+2026-06-13 02:03:16 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:16 [warn]: Retrying in 3s …
+2026-06-13 02:03:16 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:19 [info]: MongoDB connection attempt 2/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:03:24 [warn]: Mongoose default connection disconnected
+2026-06-13 02:03:24 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:24 [warn]: Retrying in 6s …
+2026-06-13 02:03:24 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:30 [info]: MongoDB connection attempt 3/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:03:35 [warn]: Mongoose default connection disconnected
+2026-06-13 02:14:07 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:14:07 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:14:07 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:14:12 [warn]: Mongoose default connection disconnected
+2026-06-13 02:14:12 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:12 [warn]: Retrying in 3s …
+2026-06-13 02:14:12 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:15 [info]: MongoDB connection attempt 2/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:14:20 [warn]: Mongoose default connection disconnected
+2026-06-13 02:14:20 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:20 [warn]: Retrying in 6s …
+2026-06-13 02:14:20 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:26 [info]: MongoDB connection attempt 3/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:14:31 [warn]: Mongoose default connection disconnected
+2026-06-13 02:18:16 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:18:16 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:18:16 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:18:22 [warn]: Mongoose default connection disconnected
+2026-06-13 02:18:22 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:22 [warn]: Retrying in 3s …
+2026-06-13 02:18:22 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:25 [info]: MongoDB connection attempt 2/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:18:30 [warn]: Mongoose default connection disconnected
+2026-06-13 02:18:30 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:30 [warn]: Retrying in 6s …
+2026-06-13 02:18:30 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:36 [info]: MongoDB connection attempt 3/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:18:41 [warn]: Mongoose default connection disconnected
+2026-06-13 02:48:21 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:48:21 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:48:22 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:48:22 [info]: Mongoose default connection is open
+2026-06-13 02:48:22 [info]: ✅ MongoDB connected successfully
+2026-06-13 02:48:22 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 02:48:22 [info]: 📡 Environment: development
+2026-06-13 02:48:22 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 02:48:22 [info]: 📧 Email: Mock mode
+2026-06-13 02:48:22 [info]: 📱 SMS: Mock mode
+2026-06-13 02:49:44 [error]: ValidationError: User validation failed: refreshTokens: Cast to embedded failed for value "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmM3N2YwZDlmNmJiZGNhMDM5MGU3NCIsImlhdCI6MTc4MTI5OTE4NCwiZXhwIjoxNzgxOTAzOTg0fQ.ZDK1XrcWlkT-DNLJqeD-d5gOJKAs6X05_-Pu5rpCHpw" (type string) at path "refreshTokens" because of "ObjectParameterError"
+    at Document.invalidate (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3381:32)
+    at model.$set (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:1498:12)
+    at model.set [as refreshTokens] (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\helpers\document\compile.js:205:19)
+    at <anonymous> (C:\Users\Dell\Downloads\Stanley\server\src\routes\auth.ts:51:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-06-13 02:51:18 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:51:18 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:51:18 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:51:18 [info]: Mongoose default connection is open
+2026-06-13 02:51:18 [info]: ✅ MongoDB connected successfully
+2026-06-13 02:51:18 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 02:51:18 [info]: 📡 Environment: development
+2026-06-13 02:51:18 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 02:51:18 [info]: 📧 Email: Mock mode
+2026-06-13 02:51:18 [info]: 📱 SMS: Mock mode
+2026-06-13 02:51:50 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:51:50 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:51:50 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:51:51 [info]: Mongoose default connection is open
+2026-06-13 02:51:51 [info]: ✅ MongoDB connected successfully
+2026-06-13 02:51:51 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 02:51:51 [info]: 📡 Environment: development
+2026-06-13 02:51:51 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 02:51:51 [info]: 📧 Email: Mock mode
+2026-06-13 02:51:51 [info]: 📱 SMS: Mock mode
+2026-06-13 02:56:30 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:56:30 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:56:31 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:56:30 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 02:56:30 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 02:56:31 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 02:56:31 [info]: Mongoose default connection is open
+2026-06-13 02:56:31 [info]: ✅ MongoDB connected successfully
+2026-06-13 02:56:31 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 02:56:31 [info]: 📡 Environment: development
+2026-06-13 02:56:31 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 02:56:31 [info]: 📧 Email: Mock mode
+2026-06-13 02:56:31 [info]: 📱 SMS: Mock mode
+2026-06-13 02:56:31 [info]: Mongoose default connection is open
+2026-06-13 02:56:31 [info]: ✅ MongoDB connected successfully
+2026-06-13 02:56:31 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 02:56:31 [info]: 📡 Environment: development
+2026-06-13 02:56:31 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 02:56:31 [info]: 📧 Email: Mock mode
+2026-06-13 02:56:31 [info]: 📱 SMS: Mock mode
+2026-06-13 03:01:52 [info]: User registered: hw779944@gmail.com
+2026-06-13 03:01:52 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:01:52 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:01:52 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:03:26 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:03:26 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:03:26 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:03:27 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:14:48 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:14:48 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:15:53 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:15:53 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:15:53 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:16:57 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:16:57 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:16:57 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:18:30 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:18:30 [warn]: Auth middleware error: jwt malformed
+2026-06-13 03:18:30 [warn]: Auth middleware error: jwt malformed
+2026-06-13 06:38:51 [warn]: Mongoose default connection disconnected
+2026-06-13 06:38:51 [warn]: Mongoose default connection disconnected
+2026-06-13 09:37:29 [info]: Mongoose default connection is open
+2026-06-13 09:37:32 [info]: Mongoose default connection is open
+2026-06-13 09:51:15 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 09:51:15 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 09:51:16 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 09:51:15 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 09:51:15 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 09:51:16 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 09:51:16 [info]: Mongoose default connection is open
+2026-06-13 09:51:16 [info]: ✅ MongoDB connected successfully
+2026-06-13 09:51:16 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 09:51:16 [info]: 📡 Environment: development
+2026-06-13 09:51:16 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 09:51:16 [info]: 📧 Email: Mock mode
+2026-06-13 09:51:16 [info]: 📱 SMS: Mock mode
+2026-06-13 09:51:16 [info]: Mongoose default connection is open
+2026-06-13 09:51:16 [info]: ✅ MongoDB connected successfully
+2026-06-13 09:51:16 [info]: 🛡️  SafeSphere AI Server running on port 5000
+2026-06-13 09:51:16 [info]: 📡 Environment: development
+2026-06-13 09:51:16 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 09:51:16 [info]: 📧 Email: Mock mode
+2026-06-13 09:51:16 [info]: 📱 SMS: Mock mode
+2026-06-13 10:01:57 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:01:58 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:01:58 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:01:58 [info]: Mongoose default connection is open
+2026-06-13 10:01:57 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:01:58 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:01:58 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:01:58 [info]: Mongoose default connection is open
+2026-06-13 10:01:58 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:01:58 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:01:58 [info]: 📡 Environment: development
+2026-06-13 10:01:58 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:01:58 [info]: 📧 Email: Mock mode
+2026-06-13 10:01:58 [info]: 📱 SMS: Mock mode
+2026-06-13 10:01:58 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:01:58 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:01:58 [info]: 📡 Environment: development
+2026-06-13 10:01:58 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:01:58 [info]: 📧 Email: Mock mode
+2026-06-13 10:01:58 [info]: 📱 SMS: Mock mode
+2026-06-13 10:02:09 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:02:09 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:02:10 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:02:10 [info]: Mongoose default connection is open
+2026-06-13 10:02:10 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:02:10 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:02:10 [info]: 📡 Environment: development
+2026-06-13 10:02:10 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:02:10 [info]: 📧 Email: Mock mode
+2026-06-13 10:02:10 [info]: 📱 SMS: Mock mode
+2026-06-13 10:02:09 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:02:09 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:02:10 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:02:10 [info]: Mongoose default connection is open
+2026-06-13 10:02:10 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:02:10 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:02:10 [info]: 📡 Environment: development
+2026-06-13 10:02:10 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:02:10 [info]: 📧 Email: Mock mode
+2026-06-13 10:02:10 [info]: 📱 SMS: Mock mode
+2026-06-13 10:02:20 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:02:20 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:02:20 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:02:20 [info]: Mongoose default connection is open
+2026-06-13 10:02:20 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:02:20 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:02:20 [info]: 📡 Environment: development
+2026-06-13 10:02:20 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:02:20 [info]: 📧 Email: Mock mode
+2026-06-13 10:02:20 [info]: 📱 SMS: Mock mode
+2026-06-13 10:02:20 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:02:20 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:02:20 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/safesphere
+2026-06-13 10:02:20 [info]: Mongoose default connection is open
+2026-06-13 10:02:20 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:02:20 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:02:20 [info]: 📡 Environment: development
+2026-06-13 10:02:20 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:02:20 [info]: 📧 Email: Mock mode
+2026-06-13 10:02:20 [info]: 📱 SMS: Mock mode
+2026-06-13 10:17:13 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:17:13 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:17:13 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:17:13 [info]: Mongoose default connection is open
+2026-06-13 10:17:13 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:17:13 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:17:13 [info]: 📡 Environment: development
+2026-06-13 10:17:13 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:17:13 [info]: 📧 Email: Mock mode
+2026-06-13 10:17:13 [info]: 📱 SMS: Mock mode
+2026-06-13 10:17:13 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:17:13 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:17:13 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:17:13 [info]: Mongoose default connection is open
+2026-06-13 10:17:13 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:17:14 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:17:14 [info]: 📡 Environment: development
+2026-06-13 10:17:14 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:17:14 [info]: 📧 Email: Mock mode
+2026-06-13 10:17:14 [info]: 📱 SMS: Mock mode
+2026-06-13 10:25:32 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:25:32 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:25:33 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:25:33 [info]: Mongoose default connection is open
+2026-06-13 10:25:33 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:25:33 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:25:33 [info]: 📡 Environment: development
+2026-06-13 10:25:33 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:25:33 [info]: 📧 Email: Mock mode
+2026-06-13 10:25:33 [info]: 📱 SMS: Mock mode
+2026-06-13 10:27:53 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:27:53 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:27:53 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:27:53 [info]: Mongoose default connection is open
+2026-06-13 10:27:53 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:27:53 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:27:53 [info]: 📡 Environment: development
+2026-06-13 10:27:53 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:27:53 [info]: 📧 Email: Mock mode
+2026-06-13 10:27:53 [info]: 📱 SMS: Mock mode
+2026-06-13 10:27:53 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:27:53 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:27:53 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:27:53 [info]: Mongoose default connection is open
+2026-06-13 10:27:53 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:27:53 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:27:53 [info]: 📡 Environment: development
+2026-06-13 10:27:53 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:27:53 [info]: 📧 Email: Mock mode
+2026-06-13 10:27:53 [info]: 📱 SMS: Mock mode
+2026-06-13 10:51:59 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:51:59 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:51:59 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:51:59 [info]: Mongoose default connection is open
+2026-06-13 10:51:59 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:51:59 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:51:59 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:51:59 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:51:59 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:51:59 [info]: 📡 Environment: development
+2026-06-13 10:51:59 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:51:59 [info]: 📧 Email: Mock mode
+2026-06-13 10:51:59 [info]: 📱 SMS: Mock mode
+2026-06-13 10:51:59 [info]: Mongoose default connection is open
+2026-06-13 10:51:59 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:51:59 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:51:59 [info]: 📡 Environment: development
+2026-06-13 10:51:59 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:51:59 [info]: 📧 Email: Mock mode
+2026-06-13 10:51:59 [info]: 📱 SMS: Mock mode
+2026-06-13 10:52:24 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:52:25 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:52:25 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:52:25 [info]: Mongoose default connection is open
+2026-06-13 10:52:25 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:52:25 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:52:25 [info]: 📡 Environment: development
+2026-06-13 10:52:25 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:52:25 [info]: 📧 Email: Mock mode
+2026-06-13 10:52:25 [info]: 📱 SMS: Mock mode
+2026-06-13 10:52:25 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:52:25 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:52:25 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:52:25 [info]: Mongoose default connection is open
+2026-06-13 10:52:25 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:52:25 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:52:25 [info]: 📡 Environment: development
+2026-06-13 10:52:25 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:52:25 [info]: 📧 Email: Mock mode
+2026-06-13 10:52:25 [info]: 📱 SMS: Mock mode
+2026-06-13 10:53:06 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:53:06 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:53:06 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:53:06 [info]: Mongoose default connection is open
+2026-06-13 10:53:06 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:53:06 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:53:06 [info]: 📡 Environment: development
+2026-06-13 10:53:06 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:53:06 [info]: 📧 Email: Mock mode
+2026-06-13 10:53:06 [info]: 📱 SMS: Mock mode
+2026-06-13 10:53:06 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:53:06 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:53:06 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:53:07 [info]: Mongoose default connection is open
+2026-06-13 10:53:07 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:53:07 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:53:07 [info]: 📡 Environment: development
+2026-06-13 10:53:07 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:53:07 [info]: 📧 Email: Mock mode
+2026-06-13 10:53:07 [info]: 📱 SMS: Mock mode
+2026-06-13 10:57:43 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:57:43 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:57:44 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:57:44 [info]: Mongoose default connection is open
+2026-06-13 10:57:44 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:57:44 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:57:44 [info]: 📡 Environment: development
+2026-06-13 10:57:44 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:57:44 [info]: 📧 Email: Mock mode
+2026-06-13 10:57:44 [info]: 📱 SMS: Mock mode
+2026-06-13 10:57:43 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 10:57:44 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 10:57:44 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 10:57:44 [info]: Mongoose default connection is open
+2026-06-13 10:57:44 [info]: ✅ MongoDB connected successfully
+2026-06-13 10:57:44 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 10:57:44 [info]: 📡 Environment: development
+2026-06-13 10:57:44 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 10:57:44 [info]: 📧 Email: Mock mode
+2026-06-13 10:57:44 [info]: 📱 SMS: Mock mode
+2026-06-13 11:04:15 [warn]: AIThreatEngine: No OPENAI_API_KEY – using mock engine
+2026-06-13 11:04:15 [warn]: NotificationService: SMTP not configured – emails will be mocked
+2026-06-13 11:04:16 [info]: MongoDB connection attempt 1/3 → mongodb://localhost:27017/netaegis-junior
+2026-06-13 11:04:16 [info]: Mongoose default connection is open
+2026-06-13 11:04:16 [info]: ✅ MongoDB connected successfully
+2026-06-13 11:04:16 [info]: 🛡️  NetAegis Junior Server running on port 5000
+2026-06-13 11:04:16 [info]: 📡 Environment: development
+2026-06-13 11:04:16 [info]: 🤖 AI Engine: Mock (no API key)
+2026-06-13 11:04:16 [info]: 📧 Email: Mock mode
+2026-06-13 11:04:16 [info]: 📱 SMS: Mock mode
+2026-06-13 11:09:51 [info]: User registered: remalyacharmiyana011205@gmail.com
+2026-06-13 11:11:24 [debug]: RiskEngine assessed score=0 category=safe
+2026-06-13 11:29:39 [warn]: Auth middleware error: jwt expired
+2026-06-13 11:29:39 [warn]: Auth middleware error: jwt expired
+2026-06-13 12:25:45 [error]: ValidationError: Child validation failed: age: Age cannot exceed 18
+    at Document.invalidate (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3381:32)
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3142:17
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\schemaType.js:1443:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+2026-06-13 12:49:37 [warn]: Mongoose default connection disconnected
+2026-06-13 12:49:37 [warn]: Mongoose default connection disconnected
+2026-06-13 12:49:47 [info]: Mongoose default connection is open
+2026-06-13 12:49:48 [info]: Mongoose default connection is open
+2026-06-13 15:50:03 [warn]: Mongoose default connection disconnected
+2026-06-13 15:50:13 [info]: Mongoose default connection is open
+2026-06-13 20:03:41 [warn]: Mongoose default connection disconnected
+2026-06-13 20:03:41 [warn]: Mongoose default connection disconnected
+2026-06-13 20:03:51 [info]: Mongoose default connection is open
+2026-06-13 20:03:52 [info]: Mongoose default connection is open
+2026-06-13 20:03:55 [warn]: Auth middleware error: jwt expired
+2026-06-13 20:03:55 [warn]: Auth middleware error: jwt expired
+2026-06-13 20:15:44 [debug]: RiskEngine assessed score=0 category=safe
+2026-06-13 23:18:35 [warn]: Mongoose default connection disconnected
+2026-06-13 23:18:35 [warn]: Mongoose default connection disconnected
+2026-06-13 23:18:45 [info]: Mongoose default connection is open
+2026-06-13 23:18:45 [info]: Mongoose default connection is open
+2026-06-15 21:15:47 [warn]: Mongoose default connection disconnected
+2026-06-15 21:15:47 [warn]: Mongoose default connection disconnected
+2026-06-15 21:15:57 [info]: Mongoose default connection is open
+2026-06-15 21:15:57 [info]: Mongoose default connection is open

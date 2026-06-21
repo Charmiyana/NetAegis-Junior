@@ -17,8 +17,14 @@ const navItems = [
   { name: 'Settings', path: '/settings', icon: Settings },
 ];
 
-export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+interface SidebarProps {
+  collapsed: boolean;
+  setCollapsed: (collapsed: boolean) => void;
+  mobileOpen: boolean;
+  setMobileOpen: (open: boolean) => void;
+}
+
+export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }: SidebarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
@@ -27,9 +33,11 @@ export default function Sidebar() {
 
   return (
     <motion.aside
-      animate={{ width: collapsed ? 72 : 260 }}
+      animate={{ width: collapsed ? 80 : 256 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="fixed left-0 top-0 bottom-0 z-40 flex flex-col bg-[#070b14]/90 backdrop-blur-2xl border-r border-white/[0.06]"
+      className={`fixed top-0 left-0 bottom-0 z-40 flex flex-col bg-[#070b14]/95 backdrop-blur-2xl border-r border-white/[0.06] transition-transform duration-300 ${
+        mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      }`}
     >
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 h-16 border-b border-white/[0.06]">
@@ -39,7 +47,7 @@ export default function Sidebar() {
         </div>
         {!collapsed && (
           <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-lg font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent whitespace-nowrap">
-            SafeSphere AI
+            NetAegis Junior
           </motion.span>
         )}
       </div>
@@ -53,6 +61,7 @@ export default function Sidebar() {
             <Link
               key={item.path}
               to={item.path}
+              onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative ${
                 isActive
                   ? 'bg-cyan-500/10 text-cyan-400'
@@ -65,7 +74,7 @@ export default function Sidebar() {
               <Icon className={`w-5 h-5 flex-shrink-0 ${isActive ? 'text-cyan-400' : 'text-gray-500 group-hover:text-gray-300'} ${item.name === 'Emergency SOS' ? 'text-red-400' : ''}`} />
               {!collapsed && (
                 <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={`whitespace-nowrap ${item.name === 'Emergency SOS' ? 'text-red-400 font-semibold' : ''}`}>
-                  {item.name}
+                   {item.name}
                 </motion.span>
               )}
               {isActive && !collapsed && (
@@ -98,7 +107,7 @@ export default function Sidebar() {
       {/* Collapse Toggle */}
       <button
         onClick={() => setCollapsed(!collapsed)}
-        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-[#0f1420] border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all"
+        className="absolute -right-3 top-20 w-6 h-6 rounded-full bg-[#0f1420] border border-white/10 hidden lg:flex items-center justify-center text-gray-400 hover:text-white hover:border-cyan-400/30 transition-all"
       >
         {collapsed ? <ChevronRight className="w-3 h-3" /> : <ChevronLeft className="w-3 h-3" />}
       </button>

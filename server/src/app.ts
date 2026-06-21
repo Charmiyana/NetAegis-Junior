@@ -24,7 +24,7 @@ const app = express();
 
 // Security middleware
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: env.CLIENT_URL, credentials: true, methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'], allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.use(cors({ origin: (origin, callback) => callback(null, true), credentials: true, methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'], allowedHeaders: ['Content-Type', 'Authorization'] }));
 
 // Body parsing
 app.use(express.json({ limit: '10mb' }));
@@ -63,7 +63,7 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(env.PORT, () => {
-      logger.info(`🛡️  SafeSphere AI Server running on port ${env.PORT}`);
+      logger.info(`🛡️  NetAegis Junior Server running on port ${env.PORT}`);
       logger.info(`📡 Environment: ${env.NODE_ENV}`);
       logger.info(`🤖 AI Engine: ${env.hasOpenAI ? 'OpenAI' : 'Mock (no API key)'}`);
       logger.info(`📧 Email: ${env.hasEmail ? 'Configured' : 'Mock mode'}`);

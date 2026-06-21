@@ -46,10 +46,10 @@ export default function StatCard({ title, value, change, icon: Icon, color, dela
       className={`relative p-5 rounded-2xl bg-[#0c1020]/80 backdrop-blur-xl border ${c.border} ${c.glow} shadow-lg overflow-hidden group`}
     >
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-white/[0.02] to-transparent rounded-bl-full" />
-      <div className="flex items-start justify-between relative z-10">
-        <div>
-          <p className="text-sm text-gray-400 mb-1">{title}</p>
-          <p className={`text-3xl font-bold ${c.text}`}>
+      <div className="flex items-start justify-between relative z-10 gap-4">
+        <div className="min-w-0">
+          <p className="text-sm text-gray-400 mb-1 truncate">{title}</p>
+          <p className={`text-3xl font-bold ${c.text} truncate`}>
             {typeof value === 'number' ? displayValue : value}
           </p>
           {change !== undefined && (

@@ -1,7 +1,7 @@
 {
-  "name": "safesphere-server",
+  "name": "netaegis-junior-server",
   "version": "1.0.0",
-  "description": "SafeSphere AI - Backend API Server",
+  "description": "NetAegis Junior - Backend API Server",
   "main": "dist/app.js",
   "scripts": {
     "dev": "tsx watch src/app.ts",

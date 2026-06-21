@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "SafeSphere Guardian",
+  "name": "NetAegis Junior Guardian",
   "version": "1.0.0",
   "description": "AI-powered child cyber safety browser extension that monitors messaging platforms for potential threats, cyberbullying, and harmful content.",
   "permissions": [
@@ -112,11 +112,20 @@
       ],
       "css": [],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "utils/api.js",
+        "utils/storage.js",
+        "content/mock-detector.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "SafeSphere Guardian",
+    "default_title": "NetAegis Junior Guardian",
     "default_icon": {
       "16": "assets/icon-16.png",
       "48": "assets/icon-48.png",

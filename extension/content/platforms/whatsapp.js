@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - WhatsApp Web Platform Adapter
+ * NetAegis Junior Guardian - WhatsApp Web Platform Adapter
  * Selectors and extraction logic for web.whatsapp.com
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: '#main div[data-tab="8"], #main .copyable-area div[role="application"], #main',
     messageElements: [

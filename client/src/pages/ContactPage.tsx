@@ -20,7 +20,7 @@ export default function ContactPage() {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Contact Info */}
           <div className="space-y-6">
-            {[{ icon: Mail, label: 'Email', value: 'support@safesphere.ai' },
+            {[{ icon: Mail, label: 'Email', value: 'support@netaegisjunior.com' },
               { icon: Phone, label: 'Phone', value: '+1 (555) 123-4567' },
               { icon: MapPin, label: 'Location', value: 'San Francisco, CA' }].map(item => (
               <div key={item.label} className="flex items-center gap-4 p-4 rounded-xl bg-[#0c1020]/80 border border-white/[0.06]">

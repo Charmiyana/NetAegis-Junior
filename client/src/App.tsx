@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ParentDashboard from './pages/ParentDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
+import ChildDashboard from './pages/ChildDashboard';
 import AlertsPage from './pages/AlertsPage';
 import ChatbotPage from './pages/ChatbotPage';
 import ScreenshotAnalysis from './pages/ScreenshotAnalysis';
@@ -22,18 +23,60 @@ import SettingsPage from './pages/SettingsPage';
 import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+import { useState } from 'react';
+import { Shield, Menu } from 'lucide-react';
+
 function ProtectedLayout() {
   const { user, loading } = useAuth();
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   if (loading) return (
     <div className="min-h-screen bg-[#050810] flex items-center justify-center">
       <div className="w-10 h-10 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
     </div>
   );
   if (!user) return <Navigate to="/login" replace />;
+
   return (
-    <div className="min-h-screen bg-[#050810]">
-      <Sidebar />
-      <main className="ml-[260px] p-6 pt-8 transition-all duration-300">
+    <div className="min-h-screen bg-[#050810] flex">
+      {/* Mobile Header */}
+      <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-[#070b14]/90 backdrop-blur-md border-b border-white/[0.06] flex items-center justify-between px-4 z-30">
+        <div className="flex items-center gap-2">
+          <div className="relative">
+            <Shield className="w-6 h-6 text-cyan-400" />
+            <div className="absolute inset-0 bg-cyan-400/20 blur-md rounded-full" />
+          </div>
+          <span className="text-md font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            NetAegis Junior
+          </span>
+        </div>
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="p-2 rounded-lg bg-white/[0.04] border border-white/10 text-gray-300 hover:text-white"
+        >
+          <Menu className="w-6 h-6" />
+        </button>
+      </div>
+
+      <Sidebar 
+        collapsed={collapsed} 
+        setCollapsed={setCollapsed} 
+        mobileOpen={mobileOpen} 
+        setMobileOpen={setMobileOpen} 
+      />
+
+      {/* Mobile Overlay */}
+      {mobileOpen && (
+        <div 
+          onClick={() => setMobileOpen(false)} 
+          className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-xs z-35" 
+        />
+      )}
+
+      <main className={`flex-1 p-4 lg:p-8 transition-all duration-300 min-h-screen overflow-x-hidden ${
+        collapsed ? 'lg:ml-20' : 'lg:ml-64'
+      } ml-0 pt-20 lg:pt-8 w-full`}>
         <Outlet />
       </main>
     </div>
@@ -43,6 +86,7 @@ function ProtectedLayout() {
 function DashboardRedirect() {
   const { user } = useAuth();
   if (user?.role === 'teacher') return <TeacherDashboard />;
+  if (user?.role === 'child') return <ChildDashboard />;
   return <ParentDashboard />;
 }
 

@@ -18,6 +18,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
+  const [parentEmail, setParentEmail] = useState('');
+  const [age, setAge] = useState('');
   const [loading, setLoading] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -26,7 +28,7 @@ export default function RegisterPage() {
     e.preventDefault();
     if (!name || !email || !password) { toast.error('Please fill in all fields'); return; }
     setLoading(true);
-    try { await register(name, email, password, role); toast.success('Account created!'); navigate('/dashboard'); }
+    try { await register(name, email, password, role, role === 'child' ? parentEmail : undefined, role === 'child' ? parseInt(age) : undefined); toast.success('Account created!'); navigate('/dashboard'); }
     catch (err: any) { toast.error(err.response?.data?.error?.message || 'Registration failed'); }
     finally { setLoading(false); }
   };
@@ -36,7 +38,7 @@ export default function RegisterPage() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-lg">
         <div className="flex items-center gap-2 mb-8 justify-center">
           <Shield className="w-8 h-8 text-cyan-400" />
-          <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">SafeSphere AI</span>
+          <span className="text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">NetAegis Junior</span>
         </div>
 
         {/* Progress */}
@@ -53,7 +55,7 @@ export default function RegisterPage() {
           {step === 1 && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <h2 className="text-xl font-bold text-white mb-2">Choose your role</h2>
-              <p className="text-gray-400 text-sm mb-6">Select how you'll use SafeSphere</p>
+              <p className="text-gray-400 text-sm mb-6">Select how you'll use NetAegis Junior</p>
               <div className="space-y-3">
                 {roles.map(r => (
                   <button key={r.value} onClick={() => setRole(r.value)}
@@ -101,10 +103,34 @@ export default function RegisterPage() {
                       className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/30" />
                   </div>
                 </div>
+                {role === 'child' && (
+                  <>
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-1.5 block">Parent's Email</label>
+                      <div className="relative">
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                        <input type="email" value={parentEmail} onChange={e => setParentEmail(e.target.value)} placeholder="parent@example.com"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/30" />
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-gray-300 mb-1.5 block">Your Age</label>
+                      <div className="relative">
+                        <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                        <input type="number" min="5" max="18" value={age} onChange={e => setAge(e.target.value)} placeholder="12"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500/30" />
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
               <div className="flex gap-3 mt-6">
                 <button onClick={() => setStep(1)} className="flex-1 py-3 border border-white/10 text-gray-300 font-medium rounded-xl hover:bg-white/5">Back</button>
-                <button onClick={() => { if (name && email) setStep(3); else toast.error('Name and email required'); }} className="flex-1 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-500/25">Continue</button>
+                <button onClick={() => { 
+                  if (!name || !email) { toast.error('Name and email required'); return; }
+                  if (role === 'child' && (!parentEmail || !age)) { toast.error("Parent's email and your age are required"); return; }
+                  setStep(3); 
+                }} className="flex-1 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-cyan-500/25">Continue</button>
               </div>
             </motion.div>
           )}

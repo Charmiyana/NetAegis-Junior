@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Google Chat Platform Adapter
+ * NetAegis Junior Guardian - Google Chat Platform Adapter
  * Selectors and extraction logic for chat.google.com messages.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'div[role="main"] c-wiz',

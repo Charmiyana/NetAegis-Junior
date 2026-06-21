@@ -1,4 +1,4 @@
-// SafeSphere AI - Analysis Service
+// NetAegis Junior - Analysis Service
 
 import api from './api';
 import type { AnalysisResult, ThreatAnalysis, ApiResponse } from '../types';

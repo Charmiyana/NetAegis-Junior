@@ -10,3 +10,29 @@
 2026-06-12 15:04:38 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
 2026-06-12 15:04:38 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
 2026-06-12 15:04:49 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:16 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:16 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:24 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:24 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:03:35 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:12 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:12 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:20 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:20 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:14:31 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:22 [error]: MongoDB connection attempt 1 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:22 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:30 [error]: MongoDB connection attempt 2 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:30 [error]: Mongoose default connection error: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:18:41 [error]: MongoDB connection attempt 3 failed: connect ECONNREFUSED ::1:27017, connect ECONNREFUSED 127.0.0.1:27017
+2026-06-13 02:49:44 [error]: ValidationError: User validation failed: refreshTokens: Cast to embedded failed for value "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmM3N2YwZDlmNmJiZGNhMDM5MGU3NCIsImlhdCI6MTc4MTI5OTE4NCwiZXhwIjoxNzgxOTAzOTg0fQ.ZDK1XrcWlkT-DNLJqeD-d5gOJKAs6X05_-Pu5rpCHpw" (type string) at path "refreshTokens" because of "ObjectParameterError"
+    at Document.invalidate (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3381:32)
+    at model.$set (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:1498:12)
+    at model.set [as refreshTokens] (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\helpers\document\compile.js:205:19)
+    at <anonymous> (C:\Users\Dell\Downloads\Stanley\server\src\routes\auth.ts:51:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-06-13 12:25:45 [error]: ValidationError: Child validation failed: age: Age cannot exceed 18
+    at Document.invalidate (C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3381:32)
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\document.js:3142:17
+    at C:\Users\Dell\Downloads\Stanley\server\node_modules\mongoose\lib\schemaType.js:1443:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:85:11)

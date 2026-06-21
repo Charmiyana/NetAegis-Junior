@@ -1,9 +1,9 @@
 /**
- * SafeSphere Guardian - Telegram Web Platform Adapter
+ * NetAegis Junior Guardian - Telegram Web Platform Adapter
  * Selectors and extraction logic for web.telegram.org messages.
  */
 
-window.SafeSpherePlatform = (() => {
+window.NetAegisPlatform = (() => {
   const SELECTORS = {
     messageContainer: [
       'div.bubbles-inner',

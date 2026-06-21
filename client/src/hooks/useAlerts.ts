@@ -1,4 +1,4 @@
-// SafeSphere AI - useAlerts Hook
+// NetAegis Junior - useAlerts Hook
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { alertService } from '../services/alertService';

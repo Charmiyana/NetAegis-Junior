@@ -1,10 +1,10 @@
 /**
- * SafeSphere Guardian - Visual Threat Highlighter
+ * NetAegis Junior Guardian - Visual Threat Highlighter
  * Adds visual indicators to messages flagged as threats.
  * Injects dynamic CSS to override platform styles.
  */
 
-const SafeSphereHighlighter = (() => {
+const NetAegisHighlighter = (() => {
   let styleInjected = false;
 
   /**
@@ -14,42 +14,42 @@ const SafeSphereHighlighter = (() => {
     if (styleInjected) return;
 
     const style = document.createElement('style');
-    style.id = 'safesphere-highlighter-styles';
+    style.id = 'netaegis-highlighter-styles';
     style.textContent = `
-      /* SafeSphere Guardian Threat Highlighting */
+      /* NetAegis Junior Guardian Threat Highlighting */
 
-      @keyframes safesphere-pulse-critical {
+      @keyframes netaegis-pulse-critical {
         0%, 100% { box-shadow: 0 0 8px 2px rgba(255, 59, 92, 0.6) !important; }
         50% { box-shadow: 0 0 16px 6px rgba(255, 59, 92, 0.9) !important; }
       }
 
-      @keyframes safesphere-pulse-high {
+      @keyframes netaegis-pulse-high {
         0%, 100% { box-shadow: 0 0 6px 2px rgba(255, 140, 0, 0.4) !important; }
         50% { box-shadow: 0 0 12px 4px rgba(255, 140, 0, 0.7) !important; }
       }
 
-      @keyframes safesphere-fadein {
+      @keyframes netaegis-fadein {
         from { opacity: 0; transform: translateY(8px); }
         to { opacity: 1; transform: translateY(0); }
       }
 
-      .safesphere-threat-critical {
+      .netaegis-threat-critical {
         border: 2px solid #ff3b5c !important;
         border-radius: 8px !important;
-        animation: safesphere-pulse-critical 2s ease-in-out infinite !important;
+        animation: netaegis-pulse-critical 2s ease-in-out infinite !important;
         position: relative !important;
         background-color: rgba(255, 59, 92, 0.05) !important;
       }
 
-      .safesphere-threat-high {
+      .netaegis-threat-high {
         border: 2px solid #ff8c00 !important;
         border-radius: 8px !important;
-        animation: safesphere-pulse-high 2.5s ease-in-out infinite !important;
+        animation: netaegis-pulse-high 2.5s ease-in-out infinite !important;
         position: relative !important;
         background-color: rgba(255, 140, 0, 0.05) !important;
       }
 
-      .safesphere-threat-moderate {
+      .netaegis-threat-moderate {
         border: 2px solid #ffd700 !important;
         border-radius: 8px !important;
         box-shadow: 0 0 6px 1px rgba(255, 215, 0, 0.3) !important;
@@ -57,14 +57,14 @@ const SafeSphereHighlighter = (() => {
         background-color: rgba(255, 215, 0, 0.03) !important;
       }
 
-      .safesphere-threat-low {
+      .netaegis-threat-low {
         border: 1px solid #ffe066 !important;
         border-radius: 8px !important;
         box-shadow: 0 0 4px 1px rgba(255, 224, 102, 0.2) !important;
         position: relative !important;
       }
 
-      .safesphere-threat-icon {
+      .netaegis-threat-icon {
         position: absolute !important;
         top: -10px !important;
         right: -10px !important;
@@ -84,26 +84,26 @@ const SafeSphereHighlighter = (() => {
         font-family: system-ui, -apple-system, sans-serif !important;
       }
 
-      .safesphere-threat-icon:hover {
+      .netaegis-threat-icon:hover {
         transform: scale(1.2) !important;
       }
 
-      .safesphere-icon-critical {
+      .netaegis-icon-critical {
         background-color: #ff3b5c !important;
         color: #fff !important;
       }
 
-      .safesphere-icon-high {
+      .netaegis-icon-high {
         background-color: #ff8c00 !important;
         color: #fff !important;
       }
 
-      .safesphere-icon-moderate {
+      .netaegis-icon-moderate {
         background-color: #ffd700 !important;
         color: #333 !important;
       }
 
-      .safesphere-warning-popup {
+      .netaegis-warning-popup {
         position: absolute !important;
         top: -8px !important;
         right: 20px !important;
@@ -116,13 +116,13 @@ const SafeSphereHighlighter = (() => {
         max-width: 350px !important;
         z-index: 100000 !important;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 212, 255, 0.1) !important;
-        animation: safesphere-fadein 0.25s ease-out !important;
+        animation: netaegis-fadein 0.25s ease-out !important;
         font-family: system-ui, -apple-system, sans-serif !important;
         color: #e0e0e0 !important;
         line-height: 1.5 !important;
       }
 
-      .safesphere-warning-popup::after {
+      .netaegis-warning-popup::after {
         content: '' !important;
         position: absolute !important;
         bottom: -8px !important;
@@ -134,7 +134,7 @@ const SafeSphereHighlighter = (() => {
         border-top: 8px solid #16213e !important;
       }
 
-      .safesphere-popup-header {
+      .netaegis-popup-header {
         display: flex !important;
         align-items: center !important;
         gap: 8px !important;
@@ -143,18 +143,18 @@ const SafeSphereHighlighter = (() => {
         border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
       }
 
-      .safesphere-popup-shield {
+      .netaegis-popup-shield {
         font-size: 20px !important;
         line-height: 1 !important;
       }
 
-      .safesphere-popup-title {
+      .netaegis-popup-title {
         font-size: 14px !important;
         font-weight: 600 !important;
         color: #00d4ff !important;
       }
 
-      .safesphere-popup-close {
+      .netaegis-popup-close {
         margin-left: auto !important;
         background: none !important;
         border: none !important;
@@ -165,11 +165,11 @@ const SafeSphereHighlighter = (() => {
         line-height: 1 !important;
       }
 
-      .safesphere-popup-close:hover {
+      .netaegis-popup-close:hover {
         color: #fff !important;
       }
 
-      .safesphere-popup-severity {
+      .netaegis-popup-severity {
         display: inline-block !important;
         padding: 2px 10px !important;
         border-radius: 12px !important;
@@ -180,41 +180,41 @@ const SafeSphereHighlighter = (() => {
         margin-bottom: 8px !important;
       }
 
-      .safesphere-severity-critical {
+      .netaegis-severity-critical {
         background: rgba(255, 59, 92, 0.2) !important;
         color: #ff3b5c !important;
         border: 1px solid #ff3b5c !important;
       }
 
-      .safesphere-severity-high {
+      .netaegis-severity-high {
         background: rgba(255, 140, 0, 0.2) !important;
         color: #ff8c00 !important;
         border: 1px solid #ff8c00 !important;
       }
 
-      .safesphere-severity-moderate {
+      .netaegis-severity-moderate {
         background: rgba(255, 215, 0, 0.2) !important;
         color: #ffd700 !important;
         border: 1px solid #ffd700 !important;
       }
 
-      .safesphere-severity-low {
+      .netaegis-severity-low {
         background: rgba(255, 224, 102, 0.2) !important;
         color: #ffe066 !important;
         border: 1px solid #ffe066 !important;
       }
 
-      .safesphere-popup-detail {
+      .netaegis-popup-detail {
         font-size: 12px !important;
         margin: 4px 0 !important;
         color: #ccc !important;
       }
 
-      .safesphere-popup-detail strong {
+      .netaegis-popup-detail strong {
         color: #e0e0e0 !important;
       }
 
-      .safesphere-popup-explanation {
+      .netaegis-popup-explanation {
         font-size: 12px !important;
         color: #aaa !important;
         margin: 8px 0 !important;
@@ -224,13 +224,13 @@ const SafeSphereHighlighter = (() => {
         border-left: 3px solid rgba(0, 212, 255, 0.5) !important;
       }
 
-      .safesphere-popup-actions {
+      .netaegis-popup-actions {
         display: flex !important;
         gap: 8px !important;
         margin-top: 12px !important;
       }
 
-      .safesphere-btn {
+      .netaegis-btn {
         padding: 6px 16px !important;
         border-radius: 6px !important;
         font-size: 12px !important;
@@ -241,23 +241,23 @@ const SafeSphereHighlighter = (() => {
         font-family: system-ui, -apple-system, sans-serif !important;
       }
 
-      .safesphere-btn-report {
+      .netaegis-btn-report {
         background: linear-gradient(135deg, #ff3b5c, #cc2244) !important;
         color: #fff !important;
       }
 
-      .safesphere-btn-report:hover {
+      .netaegis-btn-report:hover {
         background: linear-gradient(135deg, #ff5577, #dd3355) !important;
         box-shadow: 0 2px 8px rgba(255, 59, 92, 0.4) !important;
       }
 
-      .safesphere-btn-dismiss {
+      .netaegis-btn-dismiss {
         background: rgba(255, 255, 255, 0.1) !important;
         color: #ccc !important;
         border: 1px solid rgba(255, 255, 255, 0.15) !important;
       }
 
-      .safesphere-btn-dismiss:hover {
+      .netaegis-btn-dismiss:hover {
         background: rgba(255, 255, 255, 0.2) !important;
         color: #fff !important;
       }
@@ -295,9 +295,9 @@ const SafeSphereHighlighter = (() => {
     removeHighlight(element);
 
     const level = threatLevel.toUpperCase();
-    element.classList.add(`safesphere-threat-${level.toLowerCase()}`);
-    element.setAttribute('data-safesphere-threat', level);
-    element.setAttribute('data-safesphere-type', threatType || 'unknown');
+    element.classList.add(`netaegis-threat-${level.toLowerCase()}`);
+    element.setAttribute('data-netaegis-threat', level);
+    element.setAttribute('data-netaegis-type', threatType || 'unknown');
 
     // Ensure positioning context
     const computed = window.getComputedStyle(element);
@@ -308,15 +308,15 @@ const SafeSphereHighlighter = (() => {
     // Add warning icon (except for LOW threats)
     if (level !== 'LOW') {
       const icon = document.createElement('div');
-      icon.className = `safesphere-threat-icon safesphere-icon-${level.toLowerCase()}`;
+      icon.className = `netaegis-threat-icon netaegis-icon-${level.toLowerCase()}`;
       icon.textContent = getIconChar(level);
-      icon.title = `SafeSphere: ${level} threat detected — ${threatType || 'unknown'}`;
-      icon.setAttribute('data-safesphere-icon', 'true');
+      icon.title = `NetAegis Junior: ${level} threat detected — ${threatType || 'unknown'}`;
+      icon.setAttribute('data-netaegis-icon', 'true');
 
       icon.addEventListener('click', (e) => {
         e.stopPropagation();
         e.preventDefault();
-        const existingPopup = element.querySelector('.safesphere-warning-popup');
+        const existingPopup = element.querySelector('.netaegis-warning-popup');
         if (existingPopup) {
           existingPopup.remove();
         } else {
@@ -344,26 +344,26 @@ const SafeSphereHighlighter = (() => {
     injectStyles();
 
     // Remove any existing popup on this element
-    const existing = element.querySelector('.safesphere-warning-popup');
+    const existing = element.querySelector('.netaegis-warning-popup');
     if (existing) existing.remove();
 
     const level = (analysis.threatLevel || 'MODERATE').toUpperCase();
 
     const popup = document.createElement('div');
-    popup.className = 'safesphere-warning-popup';
+    popup.className = 'netaegis-warning-popup';
     popup.innerHTML = `
-      <div class="safesphere-popup-header">
-        <span class="safesphere-popup-shield">🛡️</span>
-        <span class="safesphere-popup-title">SafeSphere Guardian</span>
-        <button class="safesphere-popup-close" data-action="close" title="Close">&times;</button>
+      <div class="netaegis-popup-header">
+        <span class="netaegis-popup-shield">🛡️</span>
+        <span class="netaegis-popup-title">NetAegis Junior Guardian</span>
+        <button class="netaegis-popup-close" data-action="close" title="Close">&times;</button>
       </div>
-      <span class="safesphere-popup-severity safesphere-severity-${level.toLowerCase()}">${level}</span>
-      <div class="safesphere-popup-detail"><strong>Threat Type:</strong> ${escapeHtml(analysis.threatType || 'Unknown')}</div>
-      <div class="safesphere-popup-detail"><strong>Risk Score:</strong> ${analysis.riskScore || 0}/100</div>
-      <div class="safesphere-popup-explanation">${escapeHtml(analysis.explanation || 'This content has been flagged for review.')}</div>
-      <div class="safesphere-popup-actions">
-        <button class="safesphere-btn safesphere-btn-report" data-action="report">🚨 Report</button>
-        <button class="safesphere-btn safesphere-btn-dismiss" data-action="dismiss">Dismiss</button>
+      <span class="netaegis-popup-severity netaegis-severity-${level.toLowerCase()}">${level}</span>
+      <div class="netaegis-popup-detail"><strong>Threat Type:</strong> ${escapeHtml(analysis.threatType || 'Unknown')}</div>
+      <div class="netaegis-popup-detail"><strong>Risk Score:</strong> ${analysis.riskScore || 0}/100</div>
+      <div class="netaegis-popup-explanation">${escapeHtml(analysis.explanation || 'This content has been flagged for review.')}</div>
+      <div class="netaegis-popup-actions">
+        <button class="netaegis-btn netaegis-btn-report" data-action="report">🚨 Report</button>
+        <button class="netaegis-btn netaegis-btn-dismiss" data-action="dismiss">Dismiss</button>
       </div>
     `;
 
@@ -382,7 +382,7 @@ const SafeSphereHighlighter = (() => {
 
     // Close when clicking outside
     const closeHandler = (e) => {
-      if (!popup.contains(e.target) && !e.target.hasAttribute('data-safesphere-icon')) {
+      if (!popup.contains(e.target) && !e.target.hasAttribute('data-netaegis-icon')) {
         popup.remove();
         document.removeEventListener('click', closeHandler);
       }
@@ -405,43 +405,43 @@ const SafeSphereHighlighter = (() => {
         threatLevel: analysis.threatLevel,
         threatType: analysis.threatType,
         riskScore: analysis.riskScore,
-        platform: window.SafeSpherePlatform ? window.SafeSpherePlatform.getPlatformName() : 'unknown',
+        platform: window.NetAegisPlatform ? window.NetAegisPlatform.getPlatformName() : 'unknown',
         url: window.location.href,
         timestamp: new Date().toISOString()
       }
     }).catch(err => {
-      console.warn('[SafeSphere Highlighter] Could not send report:', err.message);
+      console.warn('[NetAegis Highlighter] Could not send report:', err.message);
     });
 
     // Visual feedback
-    const icon = element.querySelector('.safesphere-threat-icon');
+    const icon = element.querySelector('.netaegis-threat-icon');
     if (icon) {
       icon.textContent = '✓';
-      icon.title = 'Reported to SafeSphere';
+      icon.title = 'Reported to NetAegis Junior';
     }
   }
 
   /**
-   * Remove all SafeSphere indicators from an element.
+   * Remove all NetAegis indicators from an element.
    * @param {HTMLElement} element - The message DOM element.
    */
   function removeHighlight(element) {
     if (!element) return;
 
     element.classList.remove(
-      'safesphere-threat-critical',
-      'safesphere-threat-high',
-      'safesphere-threat-moderate',
-      'safesphere-threat-low'
+      'netaegis-threat-critical',
+      'netaegis-threat-high',
+      'netaegis-threat-moderate',
+      'netaegis-threat-low'
     );
 
-    element.removeAttribute('data-safesphere-threat');
-    element.removeAttribute('data-safesphere-type');
+    element.removeAttribute('data-netaegis-threat');
+    element.removeAttribute('data-netaegis-type');
 
-    const icons = element.querySelectorAll('[data-safesphere-icon]');
+    const icons = element.querySelectorAll('[data-netaegis-icon]');
     icons.forEach(icon => icon.remove());
 
-    const popups = element.querySelectorAll('.safesphere-warning-popup');
+    const popups = element.querySelectorAll('.netaegis-warning-popup');
     popups.forEach(popup => popup.remove());
   }
 
@@ -463,5 +463,5 @@ const SafeSphereHighlighter = (() => {
 })();
 
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = SafeSphereHighlighter;
+  module.exports = NetAegisHighlighter;
 }

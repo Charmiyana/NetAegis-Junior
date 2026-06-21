@@ -1,4 +1,4 @@
-// SafeSphere AI - Card Component
+// NetAegis Junior - Card Component
 
 import { type ReactNode } from 'react';
 import { motion } from 'framer-motion';

@@ -30,13 +30,18 @@ router.post('/trigger', authenticate, async (req: Request, res: Response, next: 
 
     // Notify all contacts
     try {
+      const parentUser = await User.findById(userId);
       await notificationService.sendAlert({
-        parentId: userId,
+        parentEmail: parentUser?.email || '',
+        parentPhone: parentUser?.phone || '',
+        parentName: parentUser?.name || 'Parent',
         childName: 'Your child',
         platform: 'Emergency SOS',
         threatType: 'EMERGENCY SOS',
+        severity: 'critical',
         riskScore: 100,
-        summary: `🆘 EMERGENCY: SOS button was activated${location ? ` at coordinates (${location.lat}, ${location.lng})` : ''}. Immediate action required.`,
+        message: 'SOS button was activated',
+        explanation: `🆘 EMERGENCY: SOS button was activated${location ? ` at coordinates (${location.lat}, ${location.lng})` : ''}. Immediate action required.`,
         recommendations: ['Contact your child immediately', 'Call local authorities if needed'],
       });
     } catch (err) { logger.warn('SOS notification failed:', err); }

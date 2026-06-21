@@ -23,7 +23,7 @@ export const logger = winston.createLogger({
     errors({ stack: true }),
     logFormat,
   ),
-  defaultMeta: { service: 'safesphere-api' },
+  defaultMeta: { service: 'netaegis-api' },
   transports: [
     /* ---------- Console ---------- */
     new winston.transports.Console({

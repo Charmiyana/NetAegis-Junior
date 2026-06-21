@@ -47,7 +47,7 @@ export default function Hero() {
         {/* Subtitle */}
         <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}
           className="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-          SafeSphere AI uses advanced artificial intelligence to detect cyberbullying, grooming, phishing, and other online threats
+          NetAegis Junior uses advanced artificial intelligence to detect cyberbullying, grooming, phishing, and other online threats
           <span className="text-cyan-400 font-medium"> before harm occurs</span>.
         </motion.p>
 
@@ -94,18 +94,18 @@ export default function Hero() {
               <div className="w-3 h-3 rounded-full bg-red-500/80" />
               <div className="w-3 h-3 rounded-full bg-amber-500/80" />
               <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-              <span className="text-xs text-gray-500 ml-2">SafeSphere AI Dashboard</span>
+              <span className="text-xs text-gray-500 ml-2">NetAegis Junior Dashboard</span>
             </div>
-            <div className="grid grid-cols-4 gap-3 mb-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
               {[
-                { label: 'Threats Today', value: '3', color: 'cyan' },
-                { label: 'Active Alerts', value: '2', color: 'amber' },
-                { label: 'Safety Score', value: '87', color: 'emerald' },
-                { label: 'Protected', value: '4', color: 'purple' },
+                { label: 'Threats Today', value: '3', color: 'cyan', styles: { bg: 'bg-cyan-500/5', border: 'border-cyan-500/10', text: 'text-cyan-400' } },
+                { label: 'Active Alerts', value: '2', color: 'amber', styles: { bg: 'bg-amber-500/5', border: 'border-amber-500/10', text: 'text-amber-400' } },
+                { label: 'Safety Score', value: '87', color: 'emerald', styles: { bg: 'bg-emerald-500/5', border: 'border-emerald-500/10', text: 'text-emerald-400' } },
+                { label: 'Protected', value: '4', color: 'purple', styles: { bg: 'bg-purple-500/5', border: 'border-purple-500/10', text: 'text-purple-400' } },
               ].map((card, i) => (
-                <div key={i} className={`p-4 rounded-xl bg-${card.color}-500/5 border border-${card.color}-500/10`}>
+                <div key={i} className={`p-4 rounded-xl ${card.styles.bg} border ${card.styles.border}`}>
                   <p className="text-xs text-gray-500">{card.label}</p>
-                  <p className={`text-2xl font-bold text-${card.color}-400 mt-1`}>{card.value}</p>
+                  <p className={`text-2xl font-bold ${card.styles.text} mt-1`}>{card.value}</p>
                 </div>
               ))}
             </div>

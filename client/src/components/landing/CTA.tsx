@@ -16,7 +16,7 @@ export default function CTA() {
             Start Protecting Your Family <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Today</span>
           </h2>
           <p className="text-lg text-gray-400 mb-8 max-w-2xl mx-auto">
-            Join thousands of families using SafeSphere AI to keep their children safe online. Get started in under 2 minutes.
+            Join thousands of families using NetAegis Junior to keep their children safe online. Get started in under 2 minutes.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/register" className="group flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-semibold rounded-2xl hover:shadow-2xl hover:shadow-cyan-500/25 transition-all hover:-translate-y-1 text-lg">

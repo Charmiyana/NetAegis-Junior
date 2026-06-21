@@ -16,6 +16,7 @@ export interface IChild extends Document {
   name: string;
   age: number;
   parent: mongoose.Types.ObjectId;
+  userAccount?: mongoose.Types.ObjectId;
   platforms: string[];
   safetyScore: number;
   riskLevel: 'safe' | 'low' | 'moderate' | 'high' | 'critical';
@@ -65,6 +66,12 @@ const ChildSchema = new Schema<IChild>(
       type: Schema.Types.ObjectId,
       ref: 'User',
       required: [true, 'Parent reference is required'],
+      index: true,
+    },
+    userAccount: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
       index: true,
     },
     platforms: {

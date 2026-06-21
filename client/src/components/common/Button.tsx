@@ -1,13 +1,11 @@
-// SafeSphere AI - Button Component
-
-import { type ReactNode, type ButtonHTMLAttributes } from 'react';
-import { motion } from 'framer-motion';
+import { type ReactNode } from 'react';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 
 type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {
+interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'className'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   isLoading?: boolean;
